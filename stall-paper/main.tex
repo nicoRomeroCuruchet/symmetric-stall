@@ -18,7 +18,11 @@
 \usepackage{setspace}
 \setstretch{1.1}
 
-\title{Certified Stall Recovery Procedures Measured Against the Global Optimum: A Dynamic Programming Approach}
+% Name of the method: edit it here and the title, headings and text follow.
+\newcommand{\methodname}{Massively Parallel Policy Iteration}
+\newcommand{\methodacro}{MAP-PI}
+
+\title{Optimal Stall Recovery of Fixed-Wing Aircraft via \methodname}
 
 % Author 1: Nicolás Romero
 \author{Nicol\'as D. Romero\footnote{Ph.D. Candidate, Departamento de Ingenier\'ia.}}
@@ -58,9 +62,10 @@ barycentric interpolation is non-expansive \cite{Munos1998}, the
 backup retains the convergence of the exact recursion and delivers
 the exact optimum of the
 discretized problem: the policies reported here carry a guarantee, not
-a heuristic's promise. Integrating the flight dynamics inside the GPU
-kernel lets that grid be fine enough to resolve the recovery. On
-the 3-DOF banked pullout of Bunge et al. \cite{Bunge2018} the solver
+a heuristic's promise. \methodname{} (\methodacro) integrates the
+dynamics inside the GPU
+kernel, letting that grid resolve the recovery. On
+the 3-DOF banked pullout of Bunge et al. \cite{Bunge2018} it
 resolves $31.9$ million states and $91$ actions in $15$ minutes on a
 single GPU and
 agrees with a direct-collocation benchmark to within $1.4\%$ of the
@@ -133,6 +138,7 @@ $a$ & vector of actions \\
 
 \newpage
 \section{Introduction}
+\subsection{Loss of Control and Stall Recovery}
 Loss of control in flight remains the largest single category of
 fatal aviation accidents \cite{Belcastro2010}, and its most common
 precursor is the aerodynamic stall: the wing driven past the angle of
@@ -143,6 +149,7 @@ pullout that arrests the descent, and its cost is measured in
 altitude: at pattern height, tens of meters separate a recovery from
 an accident.
 
+\subsection{Stall Recovery Procedures}
 For this maneuver the certified guidance is not mutually consistent.
 The U.S. Federal Aviation Administration (FAA) prescribes a
 sequential recovery, pitch nose-down first and power restored once
@@ -165,6 +172,7 @@ recovery). Flight test, however, can rank candidate procedures; it cannot
 say how far any of them stands from the optimum, because the optimum
 has never been available.
 
+\subsection{Previous Work on Optimal Stall Recovery and Its Limitations}
 A parallel and equally unexamined gap exists in recovery \emph{design}.
 Minimum-altitude-loss pullout and stall recovery are routinely posed as
 optimal control problems on reduced-order models of three or four states
@@ -193,6 +201,7 @@ develop. Deep reinforcement learning scales to high state dimension
 certificate; its control boundaries are statistically blurred and cannot
 serve as ground truth against which other policies are measured.
 
+\subsection{Organization and Contributions}
 This work removes the obstacle. We compute exact global optimal recovery
 policies by recasting the discretized dynamic program in a compute-bound
 form: rather than storing precomputed transition tables, the system
@@ -203,11 +212,12 @@ single GPU. The interpolation that discretization forces is
 barycentric, hence non-expansive in the supremum norm, so the
 discretized Bellman backup retains the convergence of the exact one
 and the computed policy is the exact optimum of the discretized
-process \cite{Munos1998, Munos2002}. This
-formulation is summarized in Section~II; it is the instrument of the
+process \cite{Munos1998, Munos2002}. We call the method
+\methodname{} (\methodacro). It
+is presented in Sec.~\ref{sec:method}; it is the instrument of the
 present study rather than its subject.
 
-This paper makes two contributions. \emph{First}, the method: the
+This paper makes two contributions. \emph{First}, the method: \methodacro, the
 compute-bound GPU formulation of exact dynamic programming, validated
 on the 3-DOF banked pullout of Bunge et al.\ \cite{Bunge2018} both
 qualitatively, reproducing the published value function and switching
@@ -244,125 +254,23 @@ and posing that question requires an eight-state model. It is
 deferred to a companion paper; the present study establishes the
 method and answers the power-timing question one rung below.
 
-The remainder of the paper is organized as follows. Section~II
-presents the compute-bound GPU formulation, and Section~III formalizes
+The remainder of the paper is organized as follows.
+Section~\ref{sec:formulation} formalizes
 the minimum-altitude-loss recovery as an infinite-horizon optimal
-control problem with an absorbing set at level flight. Two case
-studies follow, each presenting its dynamic model and its results:
-Case I validates the solver on the 3-DOF banked pullout of Bunge et
-al.\ \cite{Bunge2018}, and Case II scales the framework to the 4-DOF
+control problem with an absorbing set at level flight, and
+Sec.~\ref{sec:method} presents the compute-bound GPU formulation that
+solves it. Two case studies follow. Case~I
+(Sec.~\ref{sec:case1}) validates the solver on the 3-DOF banked pullout of Bunge et
+al.\ \cite{Bunge2018}. Case~II scales the framework to the 4-DOF
 symmetric stall recovery with the propulsion-coupled aerodynamics of
-Riley \cite{Riley1985}, comparing the exact policy against the
+Riley \cite{Riley1985}: Sec.~\ref{sec:case2_setup} sets up the
+problem, and Sec.~\ref{sec:case2_results} compares the exact policy against the
 certified procedures flight-tested by Gratton et al.\
-\cite{Gratton2014} and quantifying its robustness to the mass and CG
-variations of day-to-day operation.
+\cite{Gratton2014} and quantifies its robustness to the mass and CG
+variations of day-to-day operation and to pilot execution errors.
 
-\section{Computational Method}
-\subsection{The Memory Bottleneck of Tabular Dynamic Programming}
-Grid-based dynamic programming discretizes the continuous state and action spaces and iterates a Bellman backup over the resulting finite Markov decision process \cite{Bellman1957, Bertsekas2017}. Standard implementations precompute the dynamics once: for every state--action pair, the integrated next state is stored as the $2^D$ vertex indices and interpolation weights of the grid cell that contains it, so that the iterative sweeps reduce to table lookups. The stored tables occupy $\mathcal{O}(N_s N_a 2^D)$ memory, where $N_s$ is the number of states, $N_a$ the number of actions, and $D$ the state dimension. High-performance grid-based toolboxes accelerate the sweeps \cite{Bui2022}, but the tabular arrays they must hold in memory remain the binding constraint. The number is concrete: for the refined Case~I grid of Sec.~\ref{sec:scaling} ($31.9$ million states, $91$ actions, $D=3$), the transition tables alone would occupy roughly $186$~GB, beyond the memory of any single GPU, while the value function and policy arrays occupy about $0.25$~GB.
-
-\subsection{In-Kernel Integration}
-The present solver stores no transition tables. During every sweep, each GPU thread is mapped to one state index, integrates the flight dynamics over the control interval with a fourth-order Runge--Kutta scheme held in registers, and evaluates the interpolated value of the resulting next state directly. The memory footprint falls to $\mathcal{O}(N_s)$, the value and policy arrays themselves, at the price of recomputing the dynamics on every sweep. Trading stored transitions for arithmetic is a standard move in GPU computing; what makes it worth stating here is that the recomputed backup is identical to the tabular one (Sec.~\ref{sec:guarantee}), and that the arithmetic lands where the hardware is strongest: the profiling of Table~\ref{tab:profiling_L4} shows the solve remains compute-bound at scale, with policy evaluation accounting for $99.6\%$ of the runtime and $41$~ms of device-to-host traffic in a $15$-minute run.
-
-One implementation detail is essential for throughput. Locating the grid cell that contains the next state, and weighting its vertices, is naturally written with conditional logic, which makes threads within a CUDA warp diverge. The kernel instead uses a branchless formulation. Let $x'_j$ be the $j$-th coordinate of the integrated next state and
-\begin{equation}
-    n_j = \frac{x'_j - x_j^{\min}}{x_j^{\max} - x_j^{\min}} \, (N_j - 1)
-\end{equation}
-its fractional grid index, where $N_j$ is the number of nodes of dimension $j$. For each vertex $\mathbf{v} \in \{0, 1\}^D$ of the enclosing cell, the barycentric weight is
-\begin{equation}
-    W_{\mathbf{v}} = \prod_{j=1}^{D} \left[ v_j \cdot \delta_j + (1 - v_j)(1 - \delta_j) \right],
-    \qquad \delta_j = n_j - \lfloor n_j \rfloor,
-    \label{baricentric_eq}
-\end{equation}
-so that all threads in a warp execute the same instruction stream regardless of where their states land. In what follows, $\mathcal{V}(s')$ denotes the set of the $2^D$ vertices of the cell enclosing $s'$, so the interpolated value of a next state reads $\sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v})$.
-
-\subsection{Interpolation Preserves the Convergence Guarantee}
-\label{sec:guarantee}
-Discretizing the state space forces the value function to be evaluated between grid nodes, and the choice of interpolator determines whether the discretized backup keeps the convergence properties of the exact one. The scheme above is the barycentric framework of Munos and Moore \cite{Munos1998}: because the weights of Eq.~\eqref{baricentric_eq} are non-negative and sum to one, the interpolation operator $\mathcal{I}$ is \emph{non-expansive} in the supremum norm,
-\begin{equation*}
-    \|\mathcal{I}V - \mathcal{I}W\|_\infty \le \|V - W\|_\infty ,
-\end{equation*}
-so the interpolated backup inherits the contraction structure of the exact operator instead of amplifying approximation error, and the discretized problem is consistent with the continuous one as the mesh is refined \cite{Munos1998, Munos2002}.
-
-This is the point of the architecture. Integrating the dynamics inside the kernel does not modify the mathematical operator at all: each thread computes the same next state, the same $2^D$ vertices, and the same convex weights that a tabular implementation would have precomputed, so the $\mathcal{O}(N_s)$ footprint costs nothing in the mathematics. The complexity reduction and the preservation of the guarantee are therefore obtained together, and it is the combination that matters: the guarantee is what makes the computed policy a trustworthy optimum, and the reduced footprint is what lets the grid that carries the guarantee be fine enough to resolve the recovery.
-
-Two properties of the present formulation should be stated explicitly, since they determine what the converged solution certifies. First, the recursion is \emph{undiscounted} (unit discount factor): the objective is the total altitude change to absorption, and no discount factor is introduced, so the operator is non-expansive rather than a strict contraction. Convergence rests instead on the stochastic-shortest-path structure of the problem \cite{Bertsekas2017}, and the discretized process belongs to that class exactly, not approximately: the barycentric weights, non-negative and summing to one, are formally transition probabilities, so the interpolated deterministic dynamics define a genuine stochastic shortest path over the grid nodes \cite{Munos1998}. Its hypotheses are met:
-\begin{itemize}
-    \item The level-flight set $\{\gamma \ge 0\}$ and the departure set are absorbing and cost-free thereafter, so the value on both is known exactly.
-    \item Every state admits at least one policy that reaches one of them.
-    \item The stage reward is non-positive throughout the descent, so a policy that never reaches either terminal set accumulates unbounded loss and is excluded by the maximization.
-\end{itemize}
-Second, the object that converges is the optimal value function of the \emph{discretized, interpolated, finite-action} Markov decision process induced by the grid, the action set and the control interval. Optimality is exact for that process; its distance to the continuous optimum is a discretization question, addressed for Case~I in Sec.~\ref{sec:scaling} by refinement.
-
-\subsection{The Control Interval $\Delta t$}
-\label{sec:delta_t}
-The integration interval $\Delta t$ appearing in
-Algorithm~\ref{alg:parallel-policy-iteration} is a first-class solver
-parameter rather than a fixed constant of the method, because its value
-couples directly to the spatial grid through the barycentric backup.
-If $\Delta t$ is chosen so small that the RK4 displacement covers only
-a small fraction of a grid cell, the interpolation weights of
-Eq.~\eqref{baricentric_eq} concentrate on the origin vertex: the state
-effectively transitions to itself, value information propagates only a
-fraction of a cell per sweep, and near-ties between actions are
-amplified in the $\arg\max$. If $\Delta t$ is too large, the one-step
-transition skips over cells, degrading the consistency of the
-multilinear backup and the detection of terminal-set crossings. The
-natural scale is a Courant--Friedrichs--Lewy (CFL) type condition
-\cite{Courant1967}: the displacement per backup
-should be commensurate with one cell,
-$\Delta t^\ast \approx \bigl(\sum_i |\dot{x}_i| / h_i\bigr)^{-1}$,
-where $h_i$ is the grid spacing of dimension $i$.
-
-The kernel accordingly decouples the two roles the interval plays.
-The \emph{control} interval, over which the action is held and the
-Bellman backup is applied, is a configurable parameter, selected per
-case study against the CFL-like scale above and reported with each
-discretization; internally it is subdivided into RK4
-\emph{micro-steps}, so that integration accuracy and terminal-event
-detection (success and crash crossings are checked at micro-step
-resolution) are independent of the backup interval. The solver
-additionally supports a state-endogenous variant that evaluates
-$\Delta t(s) = \min\{\Delta t_{max},\, (\sum_i |\dot{x}_i(s)| /
-h_i)^{-1}\}$ on the fly inside the kernel, at no memory cost, since
-the derivatives are already computed for the RK4 stage; the case
-studies reported here use the fixed-interval configuration.
-
-\subsection{Policy Iteration}
-Where prior work in this domain used Value Iteration \cite{Bunge2018}, this solver implements Policy Iteration, summarized in Algorithm~\ref{alg:parallel-policy-iteration}. Policy Iteration requires a full policy-evaluation step but typically converges in far fewer iterations, moving between vertices of the policy polytope rather than approaching the fixed point linearly \cite{Bertsekas2017}. The evaluation step, traditionally the bottleneck of the method, is here an iterative sweep over the entire state array in a single kernel launch per pass, so its cost is the per-sweep cost already profiled in Table~\ref{tab:profiling_L4}. One safeguard deserves note: the evaluation is run to a tolerance rather than to exactness, and the value function is initialized at zero, an upper bound under non-positive rewards. The scheme is therefore a modified policy iteration \cite{Bertsekas2017}, whose convergence under the conditions of Sec.~\ref{sec:guarantee} does not require the initial random policy to be proper; a policy that traps part of the state space merely sinks the value there sweep by sweep until the next improvement replaces it.
-
-\begin{algorithm}[H]
-\caption{Massively Parallel Policy Iteration for High-Fidelity Grids}
-\label{alg:parallel-policy-iteration}
-\begin{algorithmic}[1]
-\STATE \textbf{Initialize:} $V(s) \leftarrow 0$ and $\pi(s) \leftarrow \text{random}$ for all $s \in \mathcal{S}$, the set of the $N_s$ grid states
-\STATE $policy\_stable \leftarrow \text{false}$
-\WHILE{\NOT $policy\_stable$}
-    \STATE \COMMENT{Step 1: Parallel Policy Evaluation}
-    \REPEAT
-        \STATE $\Delta \leftarrow 0$
-        \FORALL{thread $s \in \mathcal{S}$ \textbf{in parallel}}
-            \STATE $V_{\text{old}} \leftarrow V(s)$
-            \STATE $s' \leftarrow \text{RK4}(s, \pi(s), \Delta t)$
-            \STATE $V(s) \leftarrow g(s, \pi(s)) + \sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v})$ \COMMENT{$\mathcal{V}(s')$: vertices of the cell containing $s'$; weights from Eq.~\eqref{baricentric_eq}}
-            \STATE $\Delta \leftarrow \max(\Delta, |V_{\text{old}} - V(s)|)$
-        \ENDFOR
-    \UNTIL{$\Delta < \text{tolerance}$}
-
-    \STATE \COMMENT{Step 2: Parallel Policy Improvement}
-    \STATE $policy\_stable \leftarrow \text{true}$
-    \FORALL{thread $s \in \mathcal{S}$ \textbf{in parallel}}
-        \STATE $old\_action \leftarrow \pi(s)$
-        \STATE $\pi(s) \leftarrow \arg\max_{a \in A} \left[ g(s, a) + \sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v}) \right]$, with $s' = \text{RK4}(s, a, \Delta t)$
-        \IF{$old\_action \neq \pi(s)$}
-            \STATE $policy\_stable \leftarrow \text{false}$
-        \ENDIF
-    \ENDFOR
-\ENDWHILE
-\end{algorithmic}
-\end{algorithm}
-
-\section{Problem Formulation}
+\section{Mathematical Formulation of Aircraft Recovery as an Infinite-Horizon Dynamic Programming Problem}
+\label{sec:formulation}
 
 The minimum-altitude-loss pullout is naturally posed as a free-final-time
 optimal control problem with a terminal constraint,
@@ -427,13 +335,123 @@ select the same actions.
 
 
 
-\section{Case I: 3-DOF Banked Pullout Validation against Established Literature}
+\section{\methodname{} Method}
+\label{sec:method}
+Grid-based dynamic programming discretizes the continuous state and action spaces and iterates a Bellman backup over the resulting finite Markov decision process \cite{Bellman1957, Bertsekas2017}. Where prior work in this domain used Value Iteration \cite{Bunge2018}, this solver implements Policy Iteration, summarized in Algorithm~\ref{alg:parallel-policy-iteration}. Policy Iteration requires a full policy-evaluation step but typically converges in far fewer iterations, moving between vertices of the policy polytope rather than approaching the fixed point linearly \cite{Bertsekas2017}. The evaluation step, traditionally the bottleneck of the method, is here an iterative sweep over the entire state array in a single kernel launch per pass, so its cost is the per-sweep cost profiled in Table~\ref{tab:profiling_L4}. In the algorithm, RK4 denotes the fourth-order Runge--Kutta step of Sec.~\ref{sec:inkernel}.
+
+\begin{algorithm}[H]
+\caption{\methodname{} (\methodacro) for High-Fidelity Grids}
+\label{alg:parallel-policy-iteration}
+\begin{algorithmic}[1]
+\STATE \textbf{Initialize:} $V(s) \leftarrow 0$ and $\pi(s) \leftarrow \text{random}$ for all $s \in \mathcal{S}$, the set of the $N_s$ grid states
+\STATE $policy\_stable \leftarrow \text{false}$
+\WHILE{\NOT $policy\_stable$}
+    \STATE \COMMENT{Step 1: Parallel Policy Evaluation}
+    \REPEAT
+        \STATE $\Delta \leftarrow 0$
+        \FORALL{thread $s \in \mathcal{S}$ \textbf{in parallel}}
+            \STATE $V_{\text{old}} \leftarrow V(s)$
+            \STATE $s' \leftarrow \text{RK4}(s, \pi(s), \Delta t)$
+            \STATE $V(s) \leftarrow g(s, \pi(s)) + \sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v})$ \COMMENT{$\mathcal{V}(s')$: vertices of the cell containing $s'$; weights from Eq.~\eqref{baricentric_eq}}
+            \STATE $\Delta \leftarrow \max(\Delta, |V_{\text{old}} - V(s)|)$
+        \ENDFOR
+    \UNTIL{$\Delta < \text{tolerance}$}
+
+    \STATE \COMMENT{Step 2: Parallel Policy Improvement}
+    \STATE $policy\_stable \leftarrow \text{true}$
+    \FORALL{thread $s \in \mathcal{S}$ \textbf{in parallel}}
+        \STATE $old\_action \leftarrow \pi(s)$
+        \STATE $\pi(s) \leftarrow \arg\max_{a \in A} \left[ g(s, a) + \sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v}) \right]$, with $s' = \text{RK4}(s, a, \Delta t)$
+        \IF{$old\_action \neq \pi(s)$}
+            \STATE $policy\_stable \leftarrow \text{false}$
+        \ENDIF
+    \ENDFOR
+\ENDWHILE
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Barycentric Interpolation}
+\label{sec:barycentric}
+Discretizing the state space forces the value function to be evaluated between grid nodes, which the solver does by barycentric interpolation \cite{Munos1998}. One implementation detail is essential for throughput. Locating the grid cell that contains the next state, and weighting its vertices, is naturally written with conditional logic, which makes threads within a CUDA warp diverge. The kernel instead uses a branchless formulation. Let $x'_j$ be the $j$-th coordinate of the integrated next state and
+\begin{equation}
+    n_j = \frac{x'_j - x_j^{\min}}{x_j^{\max} - x_j^{\min}} \, (N_j - 1)
+\end{equation}
+its fractional grid index, where $N_j$ is the number of nodes of dimension $j$. For each vertex $\mathbf{v} \in \{0, 1\}^D$ of the enclosing cell, with $D$ the state dimension, the barycentric weight is
+\begin{equation}
+    W_{\mathbf{v}} = \prod_{j=1}^{D} \left[ v_j \cdot \delta_j + (1 - v_j)(1 - \delta_j) \right],
+    \qquad \delta_j = n_j - \lfloor n_j \rfloor,
+    \label{baricentric_eq}
+\end{equation}
+so that all threads in a warp execute the same instruction stream regardless of where their states land. In what follows, $\mathcal{V}(s')$ denotes the set of the $2^D$ vertices of the cell enclosing $s'$, so the interpolated value of a next state reads $\sum_{\mathbf{v} \in \mathcal{V}(s')} W_{\mathbf{v}}\, V(\mathbf{v})$.
+
+\subsection{Reducing Memory Requirements with In-Kernel Dynamics Integration}
+\label{sec:inkernel}
+Standard implementations of grid-based dynamic programming precompute the dynamics once: for every state--action pair, the integrated next state is stored as the $2^D$ vertex indices and interpolation weights of the grid cell that contains it, so that the iterative sweeps reduce to table lookups. The stored tables occupy $\mathcal{O}(N_s N_a 2^D)$ memory, where $N_s$ is the number of states, $N_a$ the number of actions, and $D$ the state dimension. High-performance grid-based toolboxes accelerate the sweeps \cite{Bui2022}, but the tabular arrays they must hold in memory remain the binding constraint. The number is concrete: for the refined Case~I grid of Sec.~\ref{sec:scaling} ($31.9$ million states, $91$ actions, $D=3$), the transition tables alone would occupy roughly $186$~GB, beyond the memory of any single GPU, while the value function and policy arrays occupy about $0.25$~GB.
+
+The present solver stores no transition tables. During every sweep, each GPU thread is mapped to one state index, integrates the flight dynamics over the control interval with a fourth-order Runge--Kutta scheme held in registers, and evaluates the interpolated value of the resulting next state directly. The memory footprint falls to $\mathcal{O}(N_s)$, the value and policy arrays themselves, at the price of recomputing the dynamics on every sweep. Trading stored transitions for arithmetic is a standard move in GPU computing; what makes it worth stating here is that the recomputed backup is identical to the tabular one (Sec.~\ref{sec:guarantee}), and that the arithmetic lands where the hardware is strongest: the profiling of Table~\ref{tab:profiling_L4} shows the solve remains compute-bound at scale, with policy evaluation accounting for $99.6\%$ of the runtime and $41$~ms of device-to-host traffic in a $15$-minute run.
+
+\subsection{Time Integration Based on the Courant--Friedrichs--Lewy Condition}
+\label{sec:delta_t}
+The integration interval $\Delta t$ appearing in
+Algorithm~\ref{alg:parallel-policy-iteration} is a first-class solver
+parameter rather than a fixed constant of the method, because its value
+couples directly to the spatial grid through the barycentric backup.
+If $\Delta t$ is chosen so small that the RK4 displacement covers only
+a small fraction of a grid cell, the interpolation weights of
+Eq.~\eqref{baricentric_eq} concentrate on the origin vertex: the state
+effectively transitions to itself, value information propagates only a
+fraction of a cell per sweep, and near-ties between actions are
+amplified in the $\arg\max$. If $\Delta t$ is too large, the one-step
+transition skips over cells, degrading the consistency of the
+multilinear backup and the detection of terminal-set crossings. The
+natural scale is a Courant--Friedrichs--Lewy (CFL) type condition
+\cite{Courant1967}: the displacement per backup
+should be commensurate with one cell,
+$\Delta t^\ast \approx \bigl(\sum_i |\dot{x}_i| / h_i\bigr)^{-1}$,
+where $h_i$ is the grid spacing of dimension $i$.
+
+The kernel accordingly decouples the two roles the interval plays.
+The \emph{control} interval, over which the action is held and the
+Bellman backup is applied, is a configurable parameter, selected per
+case study against the CFL-like scale above and reported with each
+discretization; internally it is subdivided into RK4
+\emph{micro-steps}, so that integration accuracy and terminal-event
+detection (success and crash crossings are checked at micro-step
+resolution) are independent of the backup interval. The solver
+additionally supports a state-endogenous variant that evaluates
+$\Delta t(s) = \min\{\Delta t_{max},\, (\sum_i |\dot{x}_i(s)| /
+h_i)^{-1}\}$ on the fly inside the kernel, at no memory cost, since
+the derivatives are already computed for the RK4 stage; the case
+studies reported here use the fixed-interval configuration.
+
+\subsection{Optimality and Convergence Analysis}
+\label{sec:guarantee}
+The choice of interpolator determines whether the discretized backup keeps the convergence properties of the exact one. The scheme of Sec.~\ref{sec:barycentric} is the barycentric framework of Munos and Moore \cite{Munos1998}: because the weights of Eq.~\eqref{baricentric_eq} are non-negative and sum to one, the interpolation operator $\mathcal{I}$ is \emph{non-expansive} in the supremum norm,
+\begin{equation*}
+    \|\mathcal{I}V - \mathcal{I}W\|_\infty \le \|V - W\|_\infty ,
+\end{equation*}
+so the interpolated backup inherits the contraction structure of the exact operator instead of amplifying approximation error, and the discretized problem is consistent with the continuous one as the mesh is refined \cite{Munos1998, Munos2002}.
+
+This is the point of the architecture. Integrating the dynamics inside the kernel does not modify the mathematical operator at all: each thread computes the same next state, the same $2^D$ vertices, and the same convex weights that a tabular implementation would have precomputed, so the $\mathcal{O}(N_s)$ footprint costs nothing in the mathematics. The complexity reduction and the preservation of the guarantee are therefore obtained together, and it is the combination that matters: the guarantee is what makes the computed policy a trustworthy optimum, and the reduced footprint is what lets the grid that carries the guarantee be fine enough to resolve the recovery.
+
+Two properties of the present formulation should be stated explicitly, since they determine what the converged solution certifies. First, the recursion is \emph{undiscounted} (unit discount factor): the objective is the total altitude change to absorption, and no discount factor is introduced, so the operator is non-expansive rather than a strict contraction. Convergence rests instead on the stochastic-shortest-path structure of the problem \cite{Bertsekas2017}, and the discretized process belongs to that class exactly, not approximately: the barycentric weights, non-negative and summing to one, are formally transition probabilities, so the interpolated deterministic dynamics define a genuine stochastic shortest path over the grid nodes \cite{Munos1998}. Its hypotheses are met:
+\begin{itemize}
+    \item The level-flight set $\{\gamma \ge 0\}$ and the departure set are absorbing and cost-free thereafter, so the value on both is known exactly.
+    \item Every state admits at least one policy that reaches one of them.
+    \item The stage reward is non-positive throughout the descent, so a policy that never reaches either terminal set accumulates unbounded loss and is excluded by the maximization.
+\end{itemize}
+Second, the object that converges is the optimal value function of the \emph{discretized, interpolated, finite-action} Markov decision process induced by the grid, the action set and the control interval. Optimality is exact for that process; its distance to the continuous optimum is a discretization question, addressed for Case~I in Sec.~\ref{sec:scaling} by refinement.
+
+One safeguard deserves note: the evaluation is run to a tolerance rather than to exactness, and the value function is initialized at zero, an upper bound under non-positive rewards. The scheme is therefore a modified policy iteration \cite{Bertsekas2017}, whose convergence under the conditions above does not require the initial random policy to be proper; a policy that traps part of the state space merely sinks the value there sweep by sweep until the next improvement replaces it.
+
+\section{Validation of \methodname{} on a Reduced-Order Banked Pullout Problem}
 \label{sec:case1}
 
-\subsection{Reduced-Order Equations of Motion}
+\subsection{Equations of Motion, Aerodynamic Model, and Discretization}
+\subsubsection{Reduced-Order Equations of Motion}
 
-Following Bunge et al.\ \cite{Bunge2018}, the banked pullout is
-modeled as a three-state point mass under four simplifying
+Following Bunge et al.\ \cite{Bunge2018}, the banked pullout of
+Case~I is modeled as a three-state point mass under four simplifying
 assumptions: the lift coefficient and the bank rate are tracked by
 high-bandwidth inner loops (elevator and aileron, respectively) whose
 dynamics are neglected; sideslip remains zero; drag depends on the
@@ -477,7 +495,7 @@ steady-state roll rate with full aileron at stall speed
 abstraction is precisely the perfect-inner-loop assumption that
 Case II removes by resolving the pitch dynamics explicitly.
 
-\subsection{Baseline Discretization Benchmarking}
+\subsubsection{Baseline Discretization Benchmarking}
 For validation against the published benchmark, the state-control space was first discretized on the rectangular grid of Bunge et al.\ \cite{Bunge2018}. The flight dynamics are integrated with a fixed time step of $\Delta t = 0.1$ seconds. The stage reward $g(s, a)$ is the altitude change over the interval, non-positive during the descent, minus a quadratic penalty that ensures the smoothness of the bank rate command policy, preventing jagged control surfaces: the smoothing device introduced by Bunge et al.\ \cite{Bunge2018}, here with a lighter weight ($0.001$ vs.\ their $0.01$) that preserves the regularizing role while keeping the altitude-loss term strictly dominant:
 
 \begin{equation}
@@ -494,7 +512,7 @@ On this baseline grid the full Policy Iteration solve is essentially
 instantaneous: Table~\ref{tab:profiling} (Appendix~\ref{app:case1_baseline})
 breaks down the wall-clock cost as measured with CUDA events on an
 NVIDIA GeForce RTX 4090. The
-profile is the compute-bound architecture of Section~II made visible.
+profile is the compute-bound architecture of Sec.~\ref{sec:method} made visible.
 Policy evaluation (the phase that traditional implementations
 amortize with precomputed transition tables) accounts for
 $98.5\%$ of the runtime and executes entirely on the GPU at
@@ -503,15 +521,7 @@ actions per state, costs $0.16$\,ms per iteration; and the total
 device-to-host traffic is $0.2$\,ms. Solving the benchmark problem of
 \cite{Bunge2018} to full convergence takes $0.38$\,s end to end.
 
-\subsection{Baseline Validation and Optimal Value Function Topology}
-Upon convergence on the baseline grid, the optimal value function $V^*(s)$ maps each state to the minimal altitude loss achievable from it. Because the stage reward $g(s, a)$ is defined primarily by the incremental altitude change, the total altitude loss $\Delta h_{min}$ required to return the aircraft to level flight ($\gamma = 0^\circ$) can be extracted directly from the converged grid:
-
-\begin{equation}
-    \Delta h_{min}(V_0, \gamma_0, \mu_0) \approx -V^*(V_0, \gamma_0, \mu_0)
-\end{equation}
-where the approximation absorbs the small accumulated contribution of the bank-rate penalty of Eq.~\eqref{eq:reward-3dof}. The converged value function was queried across slices of constant initial normalized airspeed ($V_0/V_s \in \{1.2, 2.0, 3.0, 4.0\}$). The resulting altitude-loss contours over the initial bank and flight-path envelope (Fig.~\ref{fig:combined_contours}, Appendix~\ref{app:case1_baseline}) reproduce the global topology published by Bunge et al.\ \cite{Bunge2018}, validating the accuracy of the on-the-fly RK4 integration and the consistency of the barycentric interpolator.
-
-\subsection{Scaling the Grid: The Practical Reach of the Compute-Bound
+\subsubsection{Scaling the Grid: The Practical Reach of the Compute-Bound
 Architecture}
 \label{sec:scaling}
 
@@ -530,7 +540,7 @@ close to linearly with the state count ($12.1$\,ms to $13.3$\,s per
 evaluation sweep, a factor of $1100$ for $600\times$ the states; the
 residual $1.8\times$ is occupancy and memory-traffic overhead at the
 larger grid, not an extra order of complexity), consistent with the
-$\mathcal{O}(N_s)$ footprint of Section~II.
+$\mathcal{O}(N_s)$ footprint of Sec.~\ref{sec:method}.
 
 The curse of dimensionality is not defeated (work and memory still
 scale exponentially with the state dimension), but the constant in
@@ -538,7 +548,8 @@ front of that exponential is now small enough that grids three orders
 of magnitude beyond the published state of the art
 \cite{Bunge2018} fit on a single workstation GPU. The refined grid is
 detailed in Table~\ref{tab:discretization_L4}; the policies it
-produces (Fig.~\ref{fig:policy_maps_L4}) are examined next.
+produces (Fig.~\ref{fig:policy_maps_L4}) are examined in
+Sec.~\ref{sec:case1_vi}.
 
 \begin{table}[H]
 \centering
@@ -563,7 +574,69 @@ $\dot{\mu}_{cmd}$ & $-30$ & $30$ & $13$ & $5$ & deg/s \\ \hline
 $7 \times 13 = 91$ actions.
 \end{table}
 
-\subsection{Optimal Control Policy: Switching Surfaces and Asymmetry}
+\input{img/profiling_table_L4}
+
+\subsection{Validation Against the Optimal Control Collocation Method}
+
+The first check quantifies the solver against
+continuous-time optimal control: for each initial condition of
+Figures~3 and~4 of \cite{Bunge2018} (the two sweeps of
+Table~\ref{tab:casadi_benchmark}), the free-final-time
+problem of Eq.~\eqref{eq:ocp_free_tf} was solved by direct
+collocation \cite{Betts1998} (CasADi \cite{Andersson2019} with IPOPT
+\cite{Wachter2006}), warm-started with the DP rollout, since the
+nonconvex NLP needs an initialization in the correct basin. Their
+agreement is a bidirectional check: the NLP confirms the DP's local
+optimality, and the DP certifies that the NLP descended the global
+basin. The two objects also differ in kind: the NLP decides one
+open-loop control history per entry, all node controls jointly,
+re-solved for each initial condition; the DP is a feedback law over
+the entire envelope, optimal again from any perturbed state.
+
+Table~\ref{tab:casadi_benchmark} gives the number on the refined
+grid of Sec.~\ref{sec:scaling}; the trajectory pairs are reproduced
+in Fig.~\ref{fig:casadi_trajectories},
+Appendix~\ref{app:case1_baseline}. The metric, the gap over the
+deepest loss of each sweep, is at most $1.4\%$ ($0.9\%$ on average,
+$2.1$\,m at worst); the qualitative structure of \cite{Bunge2018} is
+reproduced, including the inverted pullout at the near-inverted
+entry. The continuous solution is the
+better of the two at every entry, as it must be: every discretized
+policy is a feasible solution of the continuous problem, so its
+optimum can only match or beat the DP; a reversed sign would indict
+the NLP's convergence, not the method.
+
+\input{tables/table_casadi_benchmark}
+
+The gap splits into an accounting artifact and a structural price.
+The artifact: the evaluation rollout accumulates altitude with
+forward Euler at $\Delta t = 0.1$\,s, a first-order, one-signed
+error (the NLP's collocation error is orders smaller) that
+telescopes to $(\Delta t/2)\, V_0\, |\sin\gamma_0|$
+and matches the smallest gap of each sweep to three figures
+($0.96$\,m at $\gamma_0 = -30^\circ$, $1.66$\,m at $-60^\circ$). The
+structural price, at most $1.2$\,m: the NLP, free to pick any
+control value at any instant, simply selects the optimal one, while
+the discrete policy can realize an intermediate control only by
+alternating its $91$ actions at the $0.1$\,s hold; since the optimum
+is nearly bang-bang (Sec.~\ref{sec:case1_vi}), both fly the same extremes for most of the
+maneuver and the price concentrates at the switch times.
+Tightening the NLP would lower its own losses and widen the gap, not
+close it.
+
+\subsection{Validation Against the DP Value Iteration Method}
+\label{sec:case1_vi}
+The second, independent check is against the Value Iteration solution published by Bunge et al.\ \cite{Bunge2018}.
+
+\subsubsection{Baseline Validation and Optimal Value Function Topology}
+Upon convergence on the baseline grid, the optimal value function $V^*(s)$ maps each state to the minimal altitude loss achievable from it. Because the stage reward $g(s, a)$ is defined primarily by the incremental altitude change, the total altitude loss $\Delta h_{min}$ required to return the aircraft to level flight ($\gamma = 0^\circ$) can be extracted directly from the converged grid:
+
+\begin{equation}
+    \Delta h_{min}(V_0, \gamma_0, \mu_0) \approx -V^*(V_0, \gamma_0, \mu_0)
+\end{equation}
+where the approximation absorbs the small accumulated contribution of the bank-rate penalty of Eq.~\eqref{eq:reward-3dof}. The converged value function was queried across slices of constant initial normalized airspeed ($V_0/V_s \in \{1.2, 2.0, 3.0, 4.0\}$). The resulting altitude-loss contours over the initial bank and flight-path envelope (Fig.~\ref{fig:combined_contours}, Appendix~\ref{app:case1_baseline}) reproduce the global topology published by Bunge et al.\ \cite{Bunge2018}, validating the accuracy of the on-the-fly RK4 integration and the consistency of the barycentric interpolator.
+
+\subsubsection{Optimal Control Policy: Switching Surfaces and Asymmetry}
 
 The optimal policy $\pi^*(s)$ extracted from the converged value function exhibits a \textit{bang-bang} control architecture. This behavior is characteristic of shortest-path optimal control problems, where applying maximum allowable control authority at all times drives the system to the terminal state (level flight) with minimal accumulated cost \cite{Bunge2018}.
 
@@ -605,8 +678,6 @@ Figure \ref{fig:policy_maps_L4} maps the optimal commanded lift
 flight-path envelope at $V_0/V_s = 1.2$ and $4.0$, the product of the
 $14.9$-minute solve profiled in Table~\ref{tab:profiling_L4}.
 
-\input{img/profiling_table_L4}
-
 Away from the switching surfaces (the boundaries where the command
 flips from one extreme to the other) the actions saturate at their
 bounds, $C_L^* \in \{-0.5, 1.0\}$ and
@@ -630,57 +701,10 @@ airspeed, since at $V/V_s = 4.0$ the aircraft has the energy for its
 tightest turn and the upright $C_L = 1.0$ recovery wins
 over a broader range of the envelope.
 
-\subsection{Trajectory-Level Validation Against Direct Optimal Control}
+\section{Optimal Symmetric Stall Recovery for the Grumman American AA-1 Yankee: Problem Setup}
+\label{sec:case2_setup}
 
-A second, independent check quantifies the solver against
-continuous-time optimal control: for each initial condition of
-Figures~3 and~4 of \cite{Bunge2018} (the two sweeps of
-Table~\ref{tab:casadi_benchmark}), the free-final-time
-problem of Eq.~\eqref{eq:ocp_free_tf} was solved by direct
-collocation \cite{Betts1998} (CasADi \cite{Andersson2019} with IPOPT
-\cite{Wachter2006}), warm-started with the DP rollout, since the
-nonconvex NLP needs an initialization in the correct basin. Their
-agreement is a bidirectional check: the NLP confirms the DP's local
-optimality, and the DP certifies that the NLP descended the global
-basin. The two objects also differ in kind: the NLP decides one
-open-loop control history per entry, all node controls jointly,
-re-solved for each initial condition; the DP is a feedback law over
-the entire envelope, optimal again from any perturbed state.
-
-Table~\ref{tab:casadi_benchmark} gives the number on the refined
-grid of Sec.~\ref{sec:scaling}; the trajectory pairs are reproduced
-in Fig.~\ref{fig:casadi_trajectories},
-Appendix~\ref{app:case1_baseline}. The metric, the gap over the
-deepest loss of each sweep, is at most $1.4\%$ ($0.9\%$ on average,
-$2.1$\,m at worst); the qualitative structure of \cite{Bunge2018} is
-reproduced, including the inverted pullout at the near-inverted
-entry. The continuous solution is the
-better of the two at every entry, as it must be: every discretized
-policy is a feasible solution of the continuous problem, so its
-optimum can only match or beat the DP; a reversed sign would indict
-the NLP's convergence, not the method.
-
-\input{tables/table_casadi_benchmark}
-
-The gap splits into an accounting artifact and a structural price.
-The artifact: the evaluation rollout accumulates altitude with
-forward Euler at $\Delta t = 0.1$\,s, a first-order, one-signed
-error (the NLP's collocation error is orders smaller) that
-telescopes to $(\Delta t/2)\, V_0\, |\sin\gamma_0|$
-and matches the smallest gap of each sweep to three figures
-($0.96$\,m at $\gamma_0 = -30^\circ$, $1.66$\,m at $-60^\circ$). The
-structural price, at most $1.2$\,m: the NLP, free to pick any
-control value at any instant, simply selects the optimal one, while
-the discrete policy can realize an intermediate control only by
-alternating its $91$ actions at the $0.1$\,s hold; since the optimum
-is nearly bang-bang, both fly the same extremes for most of the
-maneuver and the price concentrates at the switch times.
-Tightening the NLP would lower its own losses and widen the gap, not
-close it.
-
-\section{Case II: 4-DOF Symmetric Stall Recovery with Riley (1985) Aerodynamics}
-
-This section poses the question the paper was built to answer: flown
+Case~II poses the question the paper was built to answer: flown
 optimally, does the symmetric stall recovery apply power at once or
 delay it, and what does either choice cost? The 3-DOF pullout of
 Sec.~\ref{sec:case1} validated the solver but could not ask this:
@@ -703,14 +727,14 @@ subsections. The physical parameters
 correspond to the Grumman American AA-1 Yankee as tabulated by Riley
 \cite{Riley1985} and are collected in Table~\ref{tab:aa1_params} of
 Appendix~\ref{app:riley_tables}, together with the derived reference
-quantities used throughout this section, in particular the stall
+quantities used throughout Case~II, in particular the stall
 speed $V_s \approx 31.6$\,m/s that normalizes the airspeed state.
 
 The model is deliberately symmetric: wings level, zero sideslip, no
 lateral--directional states. Real stalls frequently depart
 asymmetrically (a wing drop at the break is the precursor of the
 incipient spin), and no longitudinal model can speak to that phase.
-The scope of this section is therefore the symmetric stall proper:
+The scope of Case~II is therefore the symmetric stall proper:
 the regime in which the certified procedures disagree on power
 timing, and the one the flight-test comparison of Gratton et al.\
 \cite{Gratton2014} addressed.
@@ -783,11 +807,11 @@ the effective throttle to a fifth state and multiply the grid:
 eleven bins take the $14.9$ million states of
 Sec.~\ref{sec:4dof_solver} to $164$ million, and the solve from
 hours to days. The policy is therefore solved against an ideal
-engine, and every trajectory in this section is flown through the
+engine, and every trajectory in Case~II is flown through the
 lagged one; Sec.~\ref{sec:time_domain} quantifies what the lag
 costs and the sensitivity of the conclusions to $\tau_e$.
 
-\subsection{Propulsion-Coupled Aerodynamic Model from Wind-Tunnel Data}
+\subsection{Wind-Tunnel Nonlinear Aerodynamic Model for the AA-1}
 \label{sec:riley_aero}
 
 The aerodynamic model replaces the constant-derivative formulations
@@ -825,7 +849,7 @@ physics.
     \label{fig:riley_coeffs}
 \end{figure}
 
-Three features of the data drive the results of this section, and
+Three features of the data drive the results of Sec.~\ref{sec:case2_results}, and
 none survives a constant-derivative approximation. First, the
 power-off lift curve shows the characteristic flat-top plateau
 ($C_{L_o} = 1.26$ between $14^\circ$ and $18^\circ$) while the
@@ -916,7 +940,7 @@ throughout, and the robustness study of Sec.~\ref{sec:robustness}
 exercises the term. All lookups execute inside the CUDA kernel,
 keeping the solver compute-bound.
 
-\subsection{Discretization, Stage Cost, and Solver Configuration}
+\subsection{Problem Discretization and Computational Setup}
 \label{sec:4dof_solver}
 
 The stage reward retains the
@@ -983,8 +1007,8 @@ Throttle position ($\delta_t$) & $0.0$ & $1.0$ & 11 & $0.1$ (--) \\
 \end{tabular}
 \end{table}
 
-Every closed-loop evaluation reported in this
-section executes the policy through the barycentric action blend: at
+Every closed-loop evaluation reported in
+Case~II executes the policy through the barycentric action blend: at
 an off-grid state, the commanded action is the convex combination of
 the argmax actions of the $16$ surrounding vertices under the weights
 of Eq.~\eqref{baricentric_eq}. Section~\ref{sec:time_domain},
@@ -1007,7 +1031,7 @@ formulation uses the 16-vertex ($2^4$) instance of the barycentric
 interpolation of Eq.~\eqref{baricentric_eq}.
 
 Two further conventions govern every closed-loop number reported in
-this section. First, all shaping weights available in the solver
+Case~II. First, all shaping weights available in the solver
 (pitch-rate penalty, angle-of-attack barrier, control-effort and
 throttle terms) are zero; the only non-altitude term in the
 objective is the crash penalty. Neither full throttle nor the
@@ -1029,7 +1053,10 @@ truncated at $15$\,s; truncated entries are marked wherever they are
 tabulated, and their altitude loss is a lower bound rather than a
 completed recovery.
 
-\subsection{Optimal Policy: Full-Power Structure and the Stall-Boundary Switching Surface}
+\section{Optimal Symmetric Stall Recovery for the Grumman American AA-1 Yankee: Results and Analysis}
+\label{sec:case2_results}
+
+\subsection{Optimal Policy for Elevator and Throttle and Minimal Altitude Loss}
 \label{sec:policy_structure}
 
 Figure~\ref{fig:4dof_policy_riley} presents the converged solution
@@ -1153,8 +1180,7 @@ return any feedback law over a $14.9$-million-state grid returns
 one expressible in the language of the certified procedure is the
 substantive finding of this subsection.
 
-\subsection{Flying the Optimum: Time-Domain Recovery and the
-Monte Carlo Certificate}
+\subsection{Optimality of Alternate Stall Recovery Procedures}
 \label{sec:time_domain}
 
 The optimal policy of the preceding subsection is a field of
@@ -1282,8 +1308,9 @@ stalled-entry set, exactly as the flight tests of
 
 
 \FloatBarrier
-\subsection{Robustness of the Nominal Policy to Mass and CG Variations}
+\subsection{Robustness of the Optimal Policy to Mass Properties}
 \label{sec:robustness}
+\subsubsection{Nominal Policy under Mass and CG Variations}
 
 The policy is solved once, for the nominal aircraft; the aircraft
 actually flown differs from flight to flight in weight and CG
@@ -1357,7 +1384,7 @@ beyond the certificated weight, is removed by one pre-flight
 scalar.
 
 
-\subsection{Retraining for the Perturbed Aircraft}
+\subsubsection{Retraining for the Perturbed Aircraft}
 \label{sec:retrain}
 
 The matrix measures the nominal policy's degradation; it cannot
@@ -1508,7 +1535,8 @@ it is how promptly and how attentively the pull is flown.
 
 
 \FloatBarrier
-\section{Conclusions}
+\section{Conclusions and Future Work}
+\label{sec:conclusions}
 
 Exact dynamic programming for aircraft upset recovery has been
 memory-bound for as long as it has existed; this work makes it
@@ -1518,7 +1546,7 @@ $\mathcal{O}(N_s N_a 2^D)$ to $\mathcal{O}(N_s)$ and brings grids of
 $10^7$--$10^8$ states within reach of a single GPU, while the
 non-expansive barycentric interpolation keeps the discretized backup
 consistent, so that what converges is the exact optimum of the
-discretized process rather than a sampled approximation of it. The instrument is validated on three independent
+discretized process rather than a sampled approximation of it. \methodacro{} is validated on three independent
 lines: it reproduces the published value function and switching
 surfaces of the 3-DOF banked-pullout benchmark \cite{Bunge2018} in $0.38$\,s end to
 end, converges a $32$-million-state refinement of the same problem
