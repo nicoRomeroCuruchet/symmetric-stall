@@ -43,6 +43,11 @@ DEFINES = "\n".join(
 # riley.
 DEFINES += f"\n#define THRUST_RILEY {1 if os.environ.get('THRUST_MODEL','paper1').lower()=='riley' else 0}\n"
 
+_NEWSOM = os.environ.get("CM_MODEL", "riley").lower() == "newsom"
+DEFINES += f"\n#define CM_NEWSOM {int(_NEWSOM)}\n"
+_MASS = float(os.environ.get("MASS_FACTOR", 1.0))
+DEFINES += f"\n#define MASS_FACTOR {_MASS!r}f\n"
+
 # The CG comes from the SAME environment variables as the plant. Pinning it to
 # zero here would compare the kernel at Riley's CG against a CPU with the CG
 # shifted -- the same mistake already made once with THRUST_MODEL.

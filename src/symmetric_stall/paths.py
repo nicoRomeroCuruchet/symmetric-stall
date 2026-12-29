@@ -106,6 +106,13 @@ def load_policy(explicit: str | Path | None = None, env=None):
             f"this process is running {thrust!r}. Evaluating a policy under a "
             f"plant it was not solved for silently invalidates every number."
         )
+    # Policies older than CM_MODEL were all solved with Riley's column.
+    trained_cm = str(trained.get("cm_model", runconfig.CODE_DEFAULT_CM)).lower()
+    if trained_cm != runconfig.cm_model():
+        raise RuntimeError(
+            f"{path.name} was trained with CM_MODEL={trained_cm!r} but this "
+            f"process is running {runconfig.cm_model()!r}."
+        )
     return pi
 
 

@@ -39,6 +39,11 @@ def build_parser() -> argparse.ArgumentParser:
              "because that is the paper's.",
     )
     p.add_argument(
+        "--cm-model", choices=runconfig.CM_MODELS, default=None,
+        help="Cm_o(CT): riley (Table III(c), no power effect) or newsom (plus "
+             "the increment of NASA TP-2011). Default: $CM_MODEL, else riley.",
+    )
+    p.add_argument(
         "--mass-factor", type=float, default=1.0,
         help="Multiplier on Riley's published mass (715.3152 kg). Perturbs the "
              "aircraft the policy is SOLVED FOR: the stall speed and the "
@@ -94,6 +99,7 @@ def main(argv: list[str] | None = None) -> None:
     # BEFORE importing the plant. See the module docstring.
     runconfig.apply(
         thrust=args.thrust,
+        cm_model=args.cm_model,
         mass_factor=args.mass_factor,
         cg_aft=args.cg_aft,
         cg_right=args.cg_right,

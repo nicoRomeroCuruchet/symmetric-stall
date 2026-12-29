@@ -25,6 +25,14 @@ and both the Python plant and the CUDA kernel read them:
                    evaluation-only knobs to answer "how does the nominal policy
                    degrade?". They are different questions.
 
+    CM_MODEL       Cm_o(CT). "riley" is his Table III(c) verbatim, whose CT=0
+                   and CT=0.5 columns are identical. "newsom" adds to the
+                   CT=0.5 column the power increment digitised from Newsom et
+                   al., NASA TP-2011 (1982), Figs. 45(a)-(b). Read at import
+                   time by the plant and compiled into the CUDA kernel. Only
+                   one power level was measured, so beyond it the increment is
+                   an EXTRAPOLATION; see scripts/verify/verificar_cm_newsom.py.
+
     ELEVATOR_TAU_S elevator-channel time constant [s]. Same role as
                    ENGINE_TAU_S and read the same way, per rollout, but it is
                    NOT one of Riley's constants -- he models no elevator
@@ -53,6 +61,9 @@ import os
 THRUST_MODELS = ("paper1", "riley")
 DEFAULT_THRUST = "riley"
 
+CM_MODELS = ("riley", "newsom")
+CODE_DEFAULT_CM = "riley"
+
 #: The CODE's default (grumman.py) is "paper1"; the PAPER's is "riley".
 CODE_DEFAULT_THRUST = "paper1"
 
@@ -78,13 +89,20 @@ def apply(
     engine_tau: float = CODE_DEFAULT_ENGINE_TAU,
     mass_factor: float = CODE_DEFAULT_MASS_FACTOR,
     elevator_tau: float = CODE_DEFAULT_ELEVATOR_TAU,
+    cm_model: str | None = None,
 ) -> None:
     """Set the model's environment variables.
 
     Must be called BEFORE importing the plant (see the module docstring).
     `engine_tau` is the exception: it is read per rollout, so it may be set
     later, but it is routed through here so one call configures the whole run.
+    `cm_model=None` keeps whatever $CM_MODEL says, so the figure scripts, which
+    call this without naming it, can be re-run under either model.
     """
+    cm = (os.environ.get("CM_MODEL", CODE_DEFAULT_CM) if cm_model is None
+          else cm_model).lower()
+    if cm not in CM_MODELS:
+        raise ValueError(f"unknown Cm model: {cm!r}. Options: {list(CM_MODELS)}")
     if thrust not in THRUST_MODELS:
         raise ValueError(
             f"unknown thrust model: {thrust!r}. Options: {list(THRUST_MODELS)}"
@@ -96,6 +114,7 @@ def apply(
     if float(mass_factor) <= 0.0:
         raise ValueError(f"mass_factor must be > 0, got {mass_factor!r}")
     os.environ["THRUST_MODEL"] = thrust
+    os.environ["CM_MODEL"] = cm
     os.environ["CG_AFT_M"] = repr(float(cg_aft))
     os.environ["CG_RIGHT_M"] = repr(float(cg_right))
     os.environ["CG_BELOW_M"] = repr(float(cg_below))
@@ -119,10 +138,16 @@ def mass_factor() -> float:
     return float(os.environ.get("MASS_FACTOR", CODE_DEFAULT_MASS_FACTOR))
 
 
+def cm_model() -> str:
+    """The Cm_o(CT) model for THIS run."""
+    return os.environ.get("CM_MODEL", CODE_DEFAULT_CM).lower()
+
+
 def describe() -> dict[str, str]:
     """The effective configuration, as the plant and the kernel see it."""
     return {
         "thrust_model": os.environ.get("THRUST_MODEL", CODE_DEFAULT_THRUST).lower(),
+        "cm_model": cm_model(),
         "cg_aft_m": os.environ.get("CG_AFT_M", "0.0"),
         "cg_right_m": os.environ.get("CG_RIGHT_M", "0.0"),
         "cg_below_m": os.environ.get("CG_BELOW_M", "0.0"),
@@ -151,6 +176,8 @@ def slug() -> str:
     """Filename fragment identifying the model. Bare thrust tag if all default."""
     cfg = describe()
     parts = [f"thrust-{cfg['thrust_model']}"]
+    if cfg["cm_model"] != CODE_DEFAULT_CM:
+        parts.append(f"cm-{cfg['cm_model']}")
     cg = (float(cfg["cg_aft_m"]), float(cfg["cg_right_m"]), float(cfg["cg_below_m"]))
     if any(cg):
         parts.append("cg-{:g}_{:g}_{:g}".format(*cg))

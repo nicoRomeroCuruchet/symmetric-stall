@@ -8,6 +8,8 @@ import gymnasium as gym
 import numpy as np
 from loguru import logger
 
+from symmetric_stall import runconfig
+
 try:
     import cupy as cp
     GPU_AVAILABLE = True
@@ -197,6 +199,7 @@ class PolicyIterationStall:
         #define W_ALPHA_BARRIER_POS {self.config.w_alpha_barrier_pos:.6f}f
         #define W_ALPHA_BARRIER_NEG {self.config.w_alpha_barrier_neg:.6f}f
         #define THRUST_RILEY {1 if os.environ.get('THRUST_MODEL','paper1').lower()=='riley' else 0}
+        #define CM_NEWSOM {1 if runconfig.cm_model()=='newsom' else 0}
         #define W_CRASH_PENALTY {self.config.w_crash_penalty:.6f}f
         #define W_CONTROL_EFFORT {self.config.w_control_effort:.6f}f
         #define W_THROTTLE_BONUS {self.config.w_throttle_bonus:.6f}f
@@ -412,6 +415,19 @@ class PolicyIterationStall:
             -0.4080f, -0.4800f, -0.5560f, -0.6060f
         };
 
+        // CM_o at CT=0.5, Riley + Newsom (1982) power increment, CM_MODEL=newsom.
+        // Mirrors _CM_O_TABLE_CT05_NEWSOM in aircraft/grumman.py.
+        __device__ const float CM_O_TBL_CT05_NEWSOM[14] = {
+             0.2918f,  0.1809f,  0.1002f,  0.0524f, -0.0286f,
+            -0.1558f, -0.2512f, -0.3319f, -0.4418f, -0.5387f,
+            -0.6455f, -0.5627f, -0.6738f, -0.5586f
+        };
+#if CM_NEWSOM
+        #define CM_O_TBL_ON CM_O_TBL_CT05_NEWSOM
+#else
+        #define CM_O_TBL_ON CM_O_TBL_CT05
+#endif
+
         // CM_q at CT=0.5
         __device__ const float CM_Q_TBL_CT05[14] = {
              -8.75f,  -8.75f,  -8.80f,  -9.36f, -10.44f,
@@ -476,7 +492,7 @@ class PolicyIterationStall:
             cd += bilinear_interp(alpha, ct, CD_DE2_TBL_CT0, CD_DE2_TBL_CT05)
                   * de * de;
             cd += delta_cd_thrust(ct, alpha);
-            float cm = bilinear_interp(alpha, ct, CM_O_TBL_CT0, CM_O_TBL_CT05)
+            float cm = bilinear_interp(alpha, ct, CM_O_TBL_CT0, CM_O_TBL_ON)
                        + cm_de * de
                        + bilinear_interp(alpha, ct, CM_Q_TBL_CT0, CM_Q_TBL_CT05) * q_hat;
             float cl_adot = bilinear_interp(alpha, ct, CL_ADOT_TBL_CT0, CL_ADOT_TBL_CT05);
@@ -932,7 +948,33 @@ class PolicyIterationStall:
 
         return policy_stable
 
-    def run(self, save_path: Path | None = None) -> None:
+    def _write_checkpoint(self, path: Path, tag: str) -> None:
+        """Store (policy, V) after a full iteration, replacing atomically."""
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        with open(tmp, "wb") as fh:
+            np.savez(fh, tag=np.array(tag), n_policy_steps=self.n_policy_steps,
+                     policy=self.d_policy.get(),
+                     value_function=self.d_value_function.get())
+        os.replace(tmp, path)
+
+    def _read_checkpoint(self, path: Path, tag: str) -> int:
+        """Restore (policy, V); returns the number of iterations already done.
+
+        A checkpoint from another configuration is an error, not a cold start:
+        it means two runs share a filename.
+        """
+        data = np.load(path)
+        if str(data["tag"]) != tag:
+            raise RuntimeError(f"{path} belongs to another run: {data['tag']}")
+        self.d_policy[:] = cp.asarray(data["policy"])
+        self.d_value_function[:] = cp.asarray(data["value_function"])
+        self.d_new_value_function[:] = self.d_value_function
+        return int(data["n_policy_steps"])
+
+    def run(self, save_path: Path | None = None,
+            checkpoint_path: Path | None = None, checkpoint_tag: str = "") -> None:
         """Execute the complete Policy Iteration architecture.
 
         Saves ONLY when `save_path` is given. It used to always call save(),
@@ -946,7 +988,11 @@ class PolicyIterationStall:
         self.n_policy_steps = 0
         self.final_residual = float("inf")
         self.n_states_chattering = 0
-        for n in range(self.config.n_steps):
+        start = 0
+        if checkpoint_path is not None and Path(checkpoint_path).exists():
+            start = self._read_checkpoint(checkpoint_path, checkpoint_tag)
+            logger.info(f"Resuming after iteration {start} from {checkpoint_path}")
+        for n in range(start, self.config.n_steps):
             logger.info(f"--- Iteration {n + 1}/{self.config.n_steps} ---")
             self.final_residual = self.policy_evaluation()
             is_stable = self.policy_improvement()
@@ -966,6 +1012,8 @@ class PolicyIterationStall:
                         f"no state changed its action."
                     )
                 break
+            if checkpoint_path is not None:
+                self._write_checkpoint(checkpoint_path, checkpoint_tag)
 
         self._pull_tensors_from_gpu()
         if save_path is not None:

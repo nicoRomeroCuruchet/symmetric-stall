@@ -8,6 +8,7 @@ this file. The thrust model and the CG offset arrive through environment
 variables that are read AT IMPORT TIME by the plant, so they are set from
 `symmetric_stall.cli` before this module is imported. See `runconfig.py`.
 """
+import json
 import logging
 import os
 from pathlib import Path
@@ -294,7 +295,13 @@ def train_or_load_policy(
         pi.warm_start_policy_from_ppo(warm_start_ppo)
 
     # run() does not save; the single write happens here, with the metadata.
-    pi.run()
+    # It does checkpoint every iteration, so a reboot costs minutes, not hours.
+    pi.run(checkpoint_path=policy_path.with_name(policy_path.name + ".ckpt"),
+           checkpoint_tag=json.dumps(
+               {"grid": grid, "grid_shape": list(grid_shape(grid)),
+                "gamma": config.gamma, "theta": config.theta,
+                "mca": bool(config.use_mca_timestep), **runconfig.describe()},
+               sort_keys=True))
 
     pi.save(policy_path, metadata={
         "grid": grid,

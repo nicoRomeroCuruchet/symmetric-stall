@@ -103,10 +103,23 @@ class Grumman:
              -0.2057, -0.1435, -0.0709, -0.0018,
              0.0727, 0.2561, 0.4322, 0.5979, 0.7572],
             dtype=np.float32)
-        self._CM_O_TABLE_CT05 = np.array(
+        # Riley tabulates the SAME Cm_o column at CT=0 and CT=0.5.
+        self._CM_O_TABLE_CT05_RILEY = np.array(
             [0.27, 0.158, 0.076, 0.002, -0.08, -0.118, -0.167, -0.225,
              -0.277, -0.316, -0.408, -0.48, -0.556, -0.606],
             dtype=np.float32)
+        # Riley's column plus the power increment of Newsom et al. (1982),
+        # extrapolated linearly from the one power level measured. Generated
+        # by scripts/verify/verificar_cm_newsom.py; the kernel carries a copy.
+        self._CM_O_TABLE_CT05_NEWSOM = np.array(
+            [0.2918, 0.1809, 0.1002, 0.0524, -0.0286, -0.1558, -0.2512,
+             -0.3319, -0.4418, -0.5387, -0.6455, -0.5627, -0.6738, -0.5586],
+            dtype=np.float32)
+        # The column every consumer reads. See runconfig.CM_MODEL.
+        self._CM_O_TABLE_CT05 = {
+            "riley": self._CM_O_TABLE_CT05_RILEY,
+            "newsom": self._CM_O_TABLE_CT05_NEWSOM,
+        }[self.CM_MODEL]
         self._CM_Q_TABLE_CT05 = np.array(
             [-8.75, -8.75, -8.80, -9.36, -10.44, -12.64, -17.64, -18.54,
              -20.30, -19.85, -19.06, -17.80, -17.33, -16.88],
@@ -335,6 +348,10 @@ class Grumman:
     # compiled into the CUDA kernel too (policy_iteration.py), so the plant and
     # the kernel are the same aircraft. See runconfig.MASS_FACTOR.
     MASS_FACTOR = float(os.environ.get("MASS_FACTOR", 1.0))
+
+    # Which Cm_o(CT) the plant flies. Read at import time, like the CG; the
+    # CUDA kernel reads the same variable. See runconfig.CM_MODEL.
+    CM_MODEL = os.environ.get("CM_MODEL", "riley").lower()
 
     @property
     def DXCG_OVER_CHORD(self):
