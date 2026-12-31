@@ -1,0 +1,62 @@
+2026-12-29 17:04:24,055 INFO    model: {'thrust_model': 'riley', 'cm_model': 'newsom', 'cg_aft_m': '0.0', 'cg_right_m': '0.0', 'cg_below_m': '0.0', 'engine_tau_s': '0.85', 'mass_factor': '1.0', 'elevator_tau_s': '0.0'}
+2026-12-29 17:04:24,055 INFO    policy: /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:24,055 INFO    output: /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:04:24,055 INFO    ENGINE: Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator
+2026-12-29 17:04:24,055 INFO    === procedures — E1/E3b/E3c: power delay, switch delay, partial pull [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:04:24.570 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:24.641 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:24.641 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25,026 INFO    [=] full-throttle argmax: 99.0% global, 99.7% in recovery window
+2026-12-29 17:04:29,714 INFO    [=] optimal canonical: -20.48 m; de switch at t*=0.26000000000000006 s
+2026-12-29 17:05:05,333 INFO        E1 instant tau=0s: canonical -20.48 m
+2026-12-29 17:05:45,496 INFO        E1 instant tau=0.1s: canonical -21.81 m
+2026-12-29 17:06:31,824 INFO        E1 instant tau=0.25s: canonical -23.43 m
+2026-12-29 17:07:17,822 INFO        E1 instant tau=0.5s: canonical -26.22 m
+2026-12-29 17:08:01,596 INFO        E1 instant tau=1s: canonical -31.59 m
+2026-12-29 17:08:46,776 INFO        E1 instant tau=2s: canonical -41.63 m
+2026-12-29 17:09:34,434 INFO        E1 instant tau=4s: canonical -58.22 m
+2026-12-29 17:10:18,916 INFO        E1 ramp2s tau=0s: canonical -31.51 m
+2026-12-29 17:11:03,105 INFO        E1 ramp2s tau=0.1s: canonical -32.54 m
+2026-12-29 17:11:49,700 INFO        E1 ramp2s tau=0.25s: canonical -34.09 m
+2026-12-29 17:12:35,798 INFO        E1 ramp2s tau=0.5s: canonical -36.61 m
+2026-12-29 17:13:20,012 INFO        E1 ramp2s tau=1s: canonical -41.48 m
+2026-12-29 17:14:12,191 INFO        E1 ramp2s tau=2s: canonical -50.31 m
+2026-12-29 17:14:49,896 INFO        E1 ramp2s tau=4s: canonical -64.57 m
+2026-12-29 17:15:38,135 INFO        E1 gated(a<14) ramp: canonical -35.81 m
+2026-12-29 17:16:22,027 INFO        E3b tau_s=0s: canonical -20.48 m
+2026-12-29 17:17:04,132 INFO        E3b tau_s=0.1s: canonical -20.54 m
+2026-12-29 17:17:45,662 INFO        E3b tau_s=0.25s: canonical -21.87 m
+2026-12-29 17:18:23,789 INFO        E3b tau_s=0.5s: canonical -29.03 m
+2026-12-29 17:18:56,904 INFO        E3b tau_s=1s: canonical -51.42 m
+2026-12-29 17:19:35,978 INFO        E3c de_pull=-25deg: canonical -20.48 m
+2026-12-29 17:20:17,623 INFO        E3c de_pull=-20deg: canonical -20.48 m
+2026-12-29 17:20:57,467 INFO        E3c de_pull=-15deg: canonical -20.48 m
+2026-12-29 17:21:40,428 INFO        E3c de_pull=-10deg: canonical -20.48 m
+2026-12-29 17:22:19,965 INFO        E3c de_pull=-5deg: canonical -22.11 m
+2026-12-29 17:22:20,825 INFO    [+] fig_procedures.{png,pdf} written
+2026-12-29 17:22:21,964 INFO    [+] fig_pilot_sensitivity.{png,pdf} written
+2026-12-29 17:22:21,964 INFO    [+] Wrote figures, table_procedures.tex and procedures.json to /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:22:21,964 INFO    === procedures done
+2026-12-29 17:22:21,965 INFO    === held_pull — open-loop held-pull sweep [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:22:21.966 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:22:22.079 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:22:22.080 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:22:26,684 INFO    held pull -2.5: h=-27.00 (recovered) alpha_max=11.5
+2026-12-29 17:22:31,422 INFO    held pull -5: h=-22.26 (recovered) alpha_max=13.8
+2026-12-29 17:22:36,184 INFO    held pull -7.5: h=-21.75 (recovered) alpha_max=15.7
+2026-12-29 17:22:41,467 INFO    held pull -10: h=-23.97 (recovered) alpha_max=17.3
+2026-12-29 17:22:47,914 INFO    held pull -12.5: h=-28.21 (recovered) alpha_max=18.8
+2026-12-29 17:22:55,217 INFO    held pull -15: h=-33.44 (recovered) alpha_max=20.2
+2026-12-29 17:23:06,451 INFO    held pull -17.5: h=-45.44 (timeout) alpha_max=21.8
+2026-12-29 17:23:17,866 INFO    held pull -20: h=-56.96 (timeout) alpha_max=23.7
+2026-12-29 17:23:28,726 INFO    held pull -22.5: h=-69.71 (timeout) alpha_max=25.6
+2026-12-29 17:23:40,378 INFO    held pull -25: h=-81.79 (timeout) alpha_max=29.0
+2026-12-29 17:23:40,379 INFO    [+] e3d_held_pull added to procedures.json
+2026-12-29 17:23:40,381 INFO    === held_pull done
+2026-12-29 17:23:40,381 INFO    === procedure_figs — redraw fig_procedures + fig_pilot_sensitivity [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:23:41,067 INFO    [+] fig_procedures.{png,pdf} written
+2026-12-29 17:23:42,319 INFO    [+] fig_pilot_sensitivity.{png,pdf} written
+2026-12-29 17:23:42,319 INFO    === procedure_figs done
+2026-12-29 17:23:42,319 INFO    === caa_vs_faa — table_caa_vs_faa.tex from procedures.json [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:23:42,321 INFO    === caa_vs_faa done
+[+] /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom/table_caa_vs_faa.tex escrita (9 filas)

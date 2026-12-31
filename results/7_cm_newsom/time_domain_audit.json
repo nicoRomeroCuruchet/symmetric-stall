@@ -1,0 +1,103 @@
+{
+ "run_config": {
+  "thrust_model": "riley",
+  "cm_model": "newsom",
+  "cg_aft_m": "0.0",
+  "cg_right_m": "0.0",
+  "cg_below_m": "0.0",
+  "engine_tau_s": "0.85",
+  "mass_factor": "1.0",
+  "elevator_tau_s": "0.0"
+ },
+ "canonical": {
+  "alpha0_deg": 20.0,
+  "vnorm0": 0.85
+ },
+ "arms": [
+  {
+   "arm": "DP optimum",
+   "h_m": -20.480784020713706,
+   "t_s": 6.269999999999911,
+   "status": "recovered",
+   "t_reach_alpha_s": 0.4000000000000002,
+   "alpha_min_deg": 11.259285955236404,
+   "alpha_max_deg": 20.08657718855763,
+   "gamma_min_deg": -9.859596632966847,
+   "alpha_mean_arc_deg": 12.978004048307598,
+   "alpha_max_arc_deg": 14.018093276105642,
+   "de_mean_arc_deg": -7.432688448630678,
+   "de_min_deg": -16.85849659812079,
+   "de_max_deg": 15.000000417413029,
+   "t_cmd_full_s": 0.0,
+   "t_eff_90pct_s": 1.9500000000000015
+  },
+  {
+   "arm": "CAA (alpha-hold)",
+   "h_m": -32.63989479170017,
+   "t_s": 6.729999999999901,
+   "status": "recovered",
+   "t_reach_alpha_s": 0.37000000000000016,
+   "alpha_min_deg": 8.093429241912025,
+   "alpha_max_deg": 20.086846981029847,
+   "gamma_min_deg": -14.465889869601785,
+   "alpha_mean_arc_deg": 11.87678381527219,
+   "alpha_max_arc_deg": 13.845768457119865,
+   "de_mean_arc_deg": -6.56742693266215,
+   "de_min_deg": -16.85849659812079,
+   "de_max_deg": 15.000000417413029,
+   "t_cmd_full_s": 2.0000000000000013,
+   "t_eff_90pct_s": 3.139999999999977
+  },
+  {
+   "arm": "FAA (alpha-hold)",
+   "h_m": -36.54345075401571,
+   "t_s": 6.899999999999897,
+   "status": "recovered",
+   "t_reach_alpha_s": 0.37000000000000016,
+   "alpha_min_deg": 7.966126468614034,
+   "alpha_max_deg": 20.086846981029847,
+   "gamma_min_deg": -15.88981867946207,
+   "alpha_mean_arc_deg": 11.842201336042399,
+   "alpha_max_arc_deg": 13.847314641193227,
+   "de_mean_arc_deg": -6.686077822446917,
+   "de_min_deg": -16.85849659812079,
+   "de_max_deg": 15.000000417413029,
+   "t_cmd_full_s": 2.3699999999999934,
+   "t_eff_90pct_s": 3.509999999999969
+  },
+  {
+   "arm": "CAA (full pull)",
+   "h_m": -89.12652217105143,
+   "t_s": 15.009999999999724,
+   "status": "timeout",
+   "t_reach_alpha_s": 0.37000000000000016,
+   "alpha_min_deg": 9.663354199054979,
+   "alpha_max_deg": 32.4049445925334,
+   "gamma_min_deg": -19.73598357846088,
+   "alpha_mean_arc_deg": 23.49455253536044,
+   "alpha_max_arc_deg": 32.4049445925334,
+   "de_mean_arc_deg": -25.00000012650594,
+   "de_min_deg": -25.00000012650595,
+   "de_max_deg": 15.000000417413029,
+   "t_cmd_full_s": 2.0000000000000013,
+   "t_eff_90pct_s": 3.139999999999977
+  },
+  {
+   "arm": "FAA (full pull)",
+   "h_m": -92.16566982613799,
+   "t_s": 15.009999999999724,
+   "status": "timeout",
+   "t_reach_alpha_s": 0.37000000000000016,
+   "alpha_min_deg": 9.593650411027706,
+   "alpha_max_deg": 32.59081453041695,
+   "gamma_min_deg": -21.581572409184606,
+   "alpha_mean_arc_deg": 23.42868089809761,
+   "alpha_max_arc_deg": 32.59081453041695,
+   "de_mean_arc_deg": -25.00000012650594,
+   "de_min_deg": -25.00000012650595,
+   "de_max_deg": 15.000000417413029,
+   "t_cmd_full_s": 2.3699999999999934,
+   "t_eff_90pct_s": 3.509999999999969
+  }
+ ]
+}

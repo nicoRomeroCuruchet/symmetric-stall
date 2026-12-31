@@ -1,0 +1,28 @@
+2026-12-29 17:18:33,889 INFO    model: {'thrust_model': 'riley', 'cm_model': 'newsom', 'cg_aft_m': '0.0', 'cg_right_m': '0.0', 'cg_below_m': '0.0', 'engine_tau_s': '0.85', 'mass_factor': '1.0', 'elevator_tau_s': '0.0'}
+2026-12-29 17:18:33,889 INFO    policy: /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:18:33,889 INFO    output: /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:18:33,889 INFO    ENGINE: Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator
+2026-12-29 17:18:33,889 INFO    === cg_reach — push the CG aft past the divergence boundary [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:18:34.832 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:18:34.929 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:18:34.930 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:18:40,370 INFO    x_cg=0.150c  lambda_max=-2.026/s  h= -23.35 m  de travel=  61.2 deg  recovered
+2026-12-29 17:18:44,593 INFO    x_cg=0.175c  lambda_max=-2.013/s  h= -22.58 m  de travel=  58.6 deg  recovered
+2026-12-29 17:18:49,538 INFO    x_cg=0.200c  lambda_max=-1.982/s  h= -21.85 m  de travel=  56.2 deg  recovered
+2026-12-29 17:18:54,511 INFO    x_cg=0.225c  lambda_max=-1.969/s  h= -21.15 m  de travel=  54.5 deg  recovered
+2026-12-29 17:18:59,216 INFO    x_cg=0.250c  lambda_max=-1.955/s  h= -20.48 m  de travel=  52.5 deg  recovered
+2026-12-29 17:19:04,046 INFO    x_cg=0.275c  lambda_max=-1.946/s  h= -19.84 m  de travel=  49.8 deg  recovered
+2026-12-29 17:19:08,965 INFO    x_cg=0.300c  lambda_max=-1.913/s  h= -19.23 m  de travel=  46.9 deg  recovered
+2026-12-29 17:19:13,359 INFO    x_cg=0.325c  lambda_max=-1.899/s  h= -18.67 m  de travel=  44.5 deg  recovered
+2026-12-29 17:19:18,207 INFO    x_cg=0.350c  lambda_max=-1.885/s  h= -18.15 m  de travel=  40.4 deg  recovered
+2026-12-29 17:19:23,094 INFO    x_cg=0.375c  lambda_max=-1.871/s  h= -17.65 m  de travel=  36.5 deg  recovered
+2026-12-29 17:19:27,030 INFO    x_cg=0.400c  lambda_max=-1.272/s  h= -17.19 m  de travel=  31.8 deg  recovered
+2026-12-29 17:19:30,066 INFO    x_cg=0.425c  lambda_max=-0.337/s  h= -16.78 m  de travel=  29.1 deg  recovered
+2026-12-29 17:19:34,292 INFO    x_cg=0.450c  lambda_max=+0.206/s  h= -16.41 m  de travel=  26.5 deg  recovered
+2026-12-29 17:19:39,359 INFO    x_cg=0.475c  lambda_max=+0.645/s  h= -16.09 m  de travel=  23.4 deg  recovered
+2026-12-29 17:19:44,094 INFO    x_cg=0.500c  lambda_max=+1.033/s  h= -15.84 m  de travel=  19.9 deg  recovered
+2026-12-29 17:19:49,159 INFO    x_cg=0.525c  lambda_max=+1.356/s  h= -15.68 m  de travel=  18.2 deg  recovered
+2026-12-29 17:19:52,540 INFO    x_cg=0.550c  lambda_max=+1.666/s  h= -15.66 m  de travel=  19.4 deg  recovered
+2026-12-29 17:19:53,364 INFO    [+] fig_cg_reach.{png,pdf} written
+2026-12-29 17:19:53,365 INFO    [+] cg_reach.json written
+2026-12-29 17:19:53,365 INFO    === cg_reach done

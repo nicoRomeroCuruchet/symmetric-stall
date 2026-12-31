@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/506208548744/scratchpad/ev.py", line 2, in <module>
+    from symmetric_stall import procedures as P
+  File "/home/nromero/Documents/research/symmetric-stall/src/symmetric_stall/procedures.py", line 91, in <module>
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: canonical IC (20.0, 0.85) is not a cell of the evaluation grid [26.0, 32.0] x [0.8, 0.85, 0.9]. Set STALL_CANON_ALPHA / STALL_CANON_VNORM to a grid point, or widen the grid.

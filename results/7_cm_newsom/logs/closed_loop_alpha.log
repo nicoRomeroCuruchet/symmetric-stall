@@ -1,0 +1,12 @@
+2026-12-29 17:49:39.018 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:49:39.082 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:49:39.083 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+[!] not recovered: alpha0=16 V0=1
+recovered 34/35
+reversal alpha: median 17.5  p5 14.9  p95 20.3
+arc alpha:      median 13.5  p5 13.4  p95 13.9
+final alpha:    median 13.9  p5 13.8  p95 14.1
+q at reversal (deg/s):  median -28.1  p5 -39.3  p95 -12.3
+gamma at reversal (deg): median -1.5  p5 -5.1  p95 0.0
+[i] stall-paper/tables not present; manuscript copy skipped
+[+] table_closed_loop_alpha.tex written

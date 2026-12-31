@@ -45,7 +45,9 @@ ENGINE_TAU = 0.85
 #: trouble; it is included to locate the knee, not to claim it is realistic.
 ELEVATOR_TAUS = [0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.75, 1.00]
 
-OUT = REPO / "results" / "6_riley_engine" / "elevator-lag"
+#: $STALL_OUT redirects the run, so another model never overwrites this one.
+OUT = Path(os.environ.get(
+    "STALL_OUT", REPO / "results" / "6_riley_engine")) / "elevator-lag"
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ["STALL_OUT"] = str(OUT)
 

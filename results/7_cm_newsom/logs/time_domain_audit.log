@@ -1,0 +1,31 @@
+2026-12-29 17:11:10.477 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:11:10.571 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:11:10.572 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+canonical entry: gamma_0 = 0, alpha_0 = 20 deg, V_0 = 0.85 V_s, q_0 = 0
+plant: Riley thrust, engine tau_e = 0.85 s, instantaneous elevator
+
+pull authority of the optimum at this entry: -16.86 deg (the scripted pilots are capped there)
+
+                              DP optimum    CAA (alpha-hold)    FAA (alpha-hold)     CAA (full pull)     FAA (full pull)
+dh (m)                            -20.48              -32.64              -36.54              -89.13              -92.17
+t (s)                               6.27                6.73                6.90               15.01               15.01
+status                         recovered           recovered           recovered             timeout             timeout
+gamma_min (deg)                    -9.86              -14.47              -15.89              -19.74              -21.58
+alpha_min (deg)                    11.26                8.09                7.97                9.66                9.59
+alpha_max (deg)                    20.09               20.09               20.09               32.40               32.59
+t to alpha_s (s)                    0.40                0.37                0.37                0.37                0.37
+mean alpha, arc                    12.98               11.88               11.84               23.49               23.43
+max alpha, arc                     14.02               13.85               13.85               32.40               32.59
+mean de, arc (deg)                 -7.43               -6.57               -6.69              -25.00              -25.00
+t cmd full thr (s)                  0.00                2.00                2.37                2.00                2.37
+t engine 90% (s)                    1.95                3.14                3.51                3.14                3.51
+
+derived, as the section states them
+  optimum over CAA           :  12.16 m
+  optimum over FAA           :  16.06 m
+  CAA over FAA               :   3.90 m
+  CAA as a fraction of FAA   :  0.893
+  procedure dive vs optimum  : 1.47x (CAA), 1.61x (FAA)
+  FAA power gating delay     :   0.37 s
+
+[+] time_domain_audit.json written to /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom

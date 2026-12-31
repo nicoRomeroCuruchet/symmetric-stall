@@ -94,9 +94,14 @@ def main():
                   xytext=(-2, -14), textcoords="offset points",
                   fontsize=10, color="#D62728", ha="left", va="top")
     ax_c.axhline(ref["h"], color="gray", lw=0.9, ls=":")
-    ax_c.axvline(-5.0, color="0.45", lw=0.9, ls="--")
-    ax_c.annotate("$\\bar{\\delta}_e \\approx -5^\\circ$",
-                  xy=(-5.0, 0.45), xycoords=("data", "axes fraction"),
+    # The equivalent control, measured rather than assumed: the frozen
+    # deflection that loses the least is the one the sliding arc averages.
+    # It was a hardcoded -5 deg, which is Riley's Cm column; under
+    # CM_MODEL=newsom the valley moves to -7.5 deg.
+    de_eq = max(pulls_h, key=lambda p: e3d[f"{-p:g}"]["h"])
+    ax_c.axvline(de_eq, color="0.45", lw=0.9, ls="--")
+    ax_c.annotate(f"$\\bar{{\\delta}}_e \\approx {de_eq:g}^\\circ$",
+                  xy=(de_eq, 0.45), xycoords=("data", "axes fraction"),
                   xytext=(4, 0), textcoords="offset points",
                   fontsize=10.5, color="0.35", ha="left")
     ax_c.set_xlim(0.0, -26.0)

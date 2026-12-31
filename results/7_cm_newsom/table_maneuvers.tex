@@ -1,0 +1,20 @@
+\begin{table}[!ht]
+    \centering
+    \caption{Altitude loss $\Delta h$ (m): exact DP optimum vs.\ the scripted CAA and FAA recovery procedures, simulated on the Riley model as defined by Gratton et al. (all values are simulation results of this work). Nose-down $\delta_e=+15^\circ$ until $\alpha<14^\circ$; pull-up holds $\alpha\approx13^\circ$ ($\alpha$-hold pilot); power ramps to full over 2\,s from $t=0$ (CAA) or from the unstall event (FAA). In parentheses: the same maneuver with the pull-up instead flown open loop at full deflection ($\delta_e=-25^\circ$ held). The overdone pull re-stalls the wing at every one of the nine entries, driving $\alpha$ to $33$--$35^\circ$ against the $14^\circ$ boundary, and none of them recovers: the parenthesized figures are the altitude lost when the $15$\,s horizon expires with the aircraft still stalled, not a recovery cost. The canonical entry is set in \textbf{bold}: it is the maneuver resolved in the time domain in Fig.~\ref{fig:4dof_trajectory_riley}.}
+    \label{tab:maneuvers}
+    \begin{tabular}{ccccc}
+        \hline
+        $\alpha_0$ & $V_0/V_s$ & DP optimum & CAA & FAA \\
+        \hline
+        16 & 0.80 & -27.03 & -39.25 (-93.76) & -42.46 (-96.36) \\
+        16 & 0.85 & -19.14 & -31.03 (-89.73) & -33.60 (-91.82) \\
+        16 & 0.90 & -11.52 & -22.89 (-85.45) & -25.11 (-87.27) \\
+        18 & 0.80 & -27.65 & -40.04 (-93.45) & -43.98 (-96.54) \\
+        18 & 0.85 & -19.76 & -31.72 (-89.16) & -35.11 (-91.85) \\
+        18 & 0.90 & -12.10 & -23.46 (-84.89) & -26.39 (-87.25) \\
+        20 & 0.80 & -28.37 & -40.95 (-93.47) & -45.42 (-96.90) \\
+        \bfseries 20 & \bfseries 0.85 & \bfseries -20.48 & \bfseries -32.64 (-89.13) & \bfseries -36.54 (-92.17) \\
+        20 & 0.90 & -12.81 & -24.34 (-84.81) & -27.77 (-87.53) \\
+        \hline
+    \end{tabular}
+\end{table}

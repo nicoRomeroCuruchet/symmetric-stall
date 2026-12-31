@@ -96,3 +96,30 @@ other way round.
    against whatever the surrounding text still says about the CG sign — as of
    this writing `main.tex` lines 912, 948 and 1697 still describe the offset
    as aft-positive and contradict the figure.
+
+## Refreshed for the thrust-dependent pitching moment (2026-12-29)
+
+The Case II figures and tables below were replaced by their
+`CM_MODEL=newsom` versions, copied by `scripts/sync_cm_newsom_to_paper.sh`
+from `results/7_cm_newsom/` (see its README for the model). The Riley-only
+versions are the ones at the tag `pre-cm-ct`.
+
+| file | source in `results/7_cm_newsom/` |
+|---|---|
+| `riley_coeff_row.{pdf,png}` | `fig_riley_coeff_row.{pdf,png}` |
+| `riley_symmetric_stall_heatmaps.png` | same name |
+| `policy_q_slices.{pdf,png}` | `fig_policy_q_slices.{pdf,png}` |
+| `fig_trajectories_procedures_tau085.pdf` | same name |
+| `fig_robustness_matrix.png` | same name |
+| `fig_pilot_axes.{pdf,png}` | same name |
+| `fig_retrain_mass.pdf` | `retrain-mass/fig_retrain_mass.pdf` |
+| `../tables/table_closed_loop_alpha.tex` | same name |
+| `../tables/table_montecarlo_scripted.tex` | same name |
+
+`alpha_trade.{pdf,png}` is unchanged: it plots lift and drag only. The files
+`main.tex` no longer includes (`fig_ic_*`, `fig_procedures*`,
+`fig_pilot_sensitivity.png`, `fig_optimal_ic_heatmap.pdf`,
+`fig_trajectories_procedures.pdf`, `riley_coefficients.png`, and the tables
+`table_caa_vs_faa`, `table_maneuvers`, `table_montecarlo`,
+`table_robustness_cg_gap`) were left as they were and still show the
+Riley-only model.

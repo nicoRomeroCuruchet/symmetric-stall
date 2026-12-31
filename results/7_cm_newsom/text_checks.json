@@ -1,0 +1,75 @@
+{
+ "run_config": {
+  "thrust_model": "riley",
+  "cm_model": "newsom",
+  "cg_aft_m": "0.0",
+  "cg_right_m": "0.0",
+  "cg_below_m": "0.0",
+  "engine_tau_s": "0.85",
+  "mass_factor": "1.0",
+  "elevator_tau_s": "0.0"
+ },
+ "policy": "SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz",
+ "tau_e": {
+  "0.6": {
+   "h": -17.755025351969056,
+   "status": "recovered"
+  },
+  "0.8": {
+   "h": -19.953301973463336,
+   "status": "recovered"
+  },
+  "0.85": {
+   "h": -20.480784020713706,
+   "status": "recovered"
+  },
+  "1": {
+   "h": -22.012288761330087,
+   "status": "recovered"
+  },
+  "0": {
+   "h": -10.059245357369523,
+   "status": "recovered"
+  }
+ },
+ "greedy": {
+  "blend_h": -20.480784020713706,
+  "blend_t": 6.269999999999911,
+  "blend": {
+   "alpha_min_deg": 11.259285955236404,
+   "q_max_degps": 4.3170116733964505,
+   "de_sign_changes": 1
+  },
+  "greedy_h": -20.841782620386947,
+  "greedy_t": 6.999999999999895,
+  "greedy_status": "recovered",
+  "greedy": {
+   "alpha_min_deg": 7.665601560228058,
+   "q_max_degps": 27.50516666499947,
+   "de_sign_changes": 41
+  },
+  "ratio": 1.0176262099784918
+ },
+ "crossings": {
+  "n_crossing": 34,
+  "n_converged": 0,
+  "gamma_dot_min": 0.6202164865140316,
+  "gamma_dot_max": 6.500325717655513,
+  "converged": []
+ },
+ "affinity": {
+  "residual_pct": 0.4034653171298902,
+  "gap": [
+   5.551115123125783e-17,
+   0.007460995854544444,
+   -5.551115123125783e-17,
+   4.440892098500626e-16
+  ],
+  "mean_field": [
+   -0.022475365473882847,
+   -0.02837176056549134,
+   0.022475365473882847,
+   -1.8487376796954935
+  ]
+ }
+}

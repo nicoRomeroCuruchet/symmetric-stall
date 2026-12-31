@@ -1,0 +1,23 @@
+{
+ "1.05": {
+  "v_ss_nom": 0.9642,
+  "feasible_at_v_ss": false,
+  "v_star_nom": 0.965,
+  "v_star_over_vs_real": 0.942,
+  "v_star_thr13_nom": 0.965
+ },
+ "1.1": {
+  "v_ss_nom": 0.9915,
+  "feasible_at_v_ss": false,
+  "v_star_nom": 0.995,
+  "v_star_over_vs_real": 0.949,
+  "v_star_thr13_nom": 0.995
+ },
+ "1.15": {
+  "v_ss_nom": 1.0176,
+  "feasible_at_v_ss": false,
+  "v_star_nom": 1.025,
+  "v_star_over_vs_real": 0.956,
+  "v_star_thr13_nom": 1.025
+ }
+}

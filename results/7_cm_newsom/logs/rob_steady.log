@@ -1,0 +1,19 @@
+2026-12-29 17:14:27,256 INFO    model: {'thrust_model': 'riley', 'cm_model': 'newsom', 'cg_aft_m': '0.0', 'cg_right_m': '0.0', 'cg_below_m': '0.0', 'engine_tau_s': '0.85', 'mass_factor': '1.0', 'elevator_tau_s': '0.0'}
+2026-12-29 17:14:27,256 INFO    policy: /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:14:27,256 INFO    output: /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:14:27,256 INFO    ENGINE: Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator
+2026-12-29 17:14:27,256 INFO    === rob_steady — steady descent rates feeding the prose [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:14:27.880 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:14:27.955 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:14:27.955 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:15:44,609 INFO    m×1.05: gamma_ss=+0.51 (balance +0.47) sink=-0.27 m/s  alpha_ss=14.1  cruces de gamma>=0 en 120 s: 4
+2026-12-29 17:17:13,157 INFO    m×1.1: gamma_ss=-0.38 (balance -0.38) sink=0.21 m/s  alpha_ss=14.2  cruces de gamma>=0 en 120 s: 3
+2026-12-29 17:18:32,622 INFO    m×1.15: gamma_ss=-1.18 (balance -1.17) sink=0.66 m/s  alpha_ss=14.4  cruces de gamma>=0 en 120 s: 2
+2026-12-29 17:18:32,623 INFO    [+] robustness_steady_state.json written
+2026-12-29 17:18:32,626 INFO    === rob_steady done
+2026-12-29 17:18:32,626 INFO    === rob_feasible — level-flight feasibility and V* per mass [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:18:32,794 INFO    m×1.05: level flight at V_ss infeasible; V* = 0.965 Vs_nom = 0.942 Vs_real
+2026-12-29 17:18:33,031 INFO    m×1.1: level flight at V_ss infeasible; V* = 0.995 Vs_nom = 0.949 Vs_real
+2026-12-29 17:18:33,338 INFO    m×1.15: level flight at V_ss infeasible; V* = 1.025 Vs_nom = 0.956 Vs_real
+2026-12-29 17:18:33,339 INFO    [+] robustness_feasibility.json written
+2026-12-29 17:18:33,339 INFO    === rob_feasible done

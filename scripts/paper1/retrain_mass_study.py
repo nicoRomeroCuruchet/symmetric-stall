@@ -94,6 +94,8 @@ from symmetric_stall.procedures import (  # noqa: E402
 
 POLICY_DIR = REPO / "data" / "policies"
 STEM = "SymmetricStall_riley_56x81x80x41_thrust-riley"
+if runconfig.cm_model() != runconfig.CODE_DEFAULT_CM:
+    STEM += f"_cm-{runconfig.cm_model()}"
 NOMINAL = POLICY_DIR / f"{STEM}.npz"
 
 #: Chord of the AA-1 (m). The CG offsets below are quoted in metres because
@@ -123,7 +125,9 @@ def case_label(mf: float, cg_aft: float) -> str:
     where = "fwd" if cg_pct > 0 else "aft"
     return rf"$m/m_0={mf:.2f}$, CG {abs(cg_pct):.0f}% {where}"
 
-OUT = REPO / "results" / "6_riley_engine" / "retrain-mass"
+#: $STALL_OUT redirects the run, so another model never overwrites this one.
+OUT = Path(os.environ.get(
+    "STALL_OUT", REPO / "results" / "6_riley_engine")) / "retrain-mass"
 
 
 def perturbed_plant(mass_factor: float, cg_aft: float,

@@ -86,12 +86,12 @@ consistent with the flight-test ranking of Gratton et al.
 of what either certified sequence concedes to the optimum is later,
 slower power rather than the doctrinal difference between them. Across $\pm 15\%$ weight
 and the achievable CG range the nominal policy continues to recover,
-and re-solving it for the perturbed aircraft buys $0.1$ to $0.4$\,m on
-recoveries costing $9$ to $46$\,m: nearly all of the degradation is
+and re-solving it for the perturbed aircraft buys at most $0.3$\,m on
+recoveries costing $10$ to $47$\,m: nearly all of the degradation is
 removed by re-scaling one pre-flight scalar, the stall-speed
 normalization. The costliest errors are the pilot's, not the
-procedure's: hesitating one second before the pull costs $27$ to
-$35$\,m, while the vigor of the pull is immaterial provided it is flown
+procedure's: hesitating one second before the pull costs $26$ to
+$34$\,m, while the vigor of the pull is immaterial provided it is flown
 on the angle of attack.
 \end{abstract}
 
@@ -239,8 +239,8 @@ the delayed-power alternatives is quantified across the stalled-entry
 set, and the pull is exposed as a sliding-mode arc riding the stall
 boundary. The policy remains effective across the aircraft's
 achievable loading envelope, and re-solving it for the perturbed
-aircraft buys $0.1$ to $0.4$\,m on recoveries costing $9$ to
-$46$\,m: nearly all of the degradation is removed by re-scaling a
+aircraft buys at most $0.3$\,m on recoveries costing $10$ to
+$47$\,m: nearly all of the degradation is removed by re-scaling a
 single pre-flight scalar.
 
 The question this framework is ultimately sized for lies one model
@@ -720,7 +720,7 @@ $\mathbf{u} = [\delta_e,\, \delta_t]^\top$
 resolved rather than assumed tracked, and the timing of power
 application becomes a decision variable of the optimization instead
 of an input from doctrine. The aerodynamics come from Riley's
-propulsion-coupled wind-tunnel tables, measured through stall and
+propulsion-coupled wind-tunnel tables, tabulated through stall and
 post-stall at two propulsive conditions, and the propulsion carries
 his first-order engine lag; both are developed in the following
 subsections. The physical parameters
@@ -827,23 +827,26 @@ derivatives ($C_{L_{\hat{q}}}$, $C_{m_{\hat{q}}}$), and the elevator
 effectiveness derivatives ($C_{L_{\delta_e}}$,
 $C_{m_{\delta_e}}$), each on a common 14-point angle-of-attack grid
 from $-10^\circ$ to $40^\circ$, at power-off ($C_T = 0$) and a
-representative power-on condition ($C_T = 0.5$). The complete
-transcribed tables are collected in
-Appendix~\ref{app:riley_tables},
+representative power-on condition ($C_T = 0.5$). One column, the
+power-on $C_{m_o}$, is corrected with the data of Newsom et al.\
+\cite{Newsom1982}, as described below. The complete tables are
+collected in Appendix~\ref{app:riley_tables},
 Fig.~\ref{fig:riley_coeffs} plots the four that drive the recovery
 physics.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{img/riley_coeff_row.pdf}
-    \caption{The Riley (1985) coefficients that drive the recovery,
-    at the two tabulated propulsive conditions (complete tables in
+    \caption{The coefficients that drive the recovery, at the two
+    tabulated propulsive conditions (complete tables in
     Appendix~\ref{app:riley_tables}). (a)~Baseline lift and net
     axial force: the power-off flat-top stall plateau against the
     monotone power-on growth of slipstream augmentation, and the
     negative power-on axial force that fingerprints the embedded
-    thrust of Eq.~\eqref{eq:cd_net}. (b)~The static pitching moment
-    is $C_T$-independent. (c)~Pitch-rate damping more than doubles
+    thrust of Eq.~\eqref{eq:cd_net}. (b)~Static pitching moment:
+    Riley's power-off column, the power increment of Newsom et al.\
+    \cite{Newsom1982} at the tested level, and its extrapolation to
+    $C_T = 0.5$ (Eq.~\eqref{eq:cm_newsom}). (c)~Pitch-rate damping more than doubles
     across the stall. (d)~Elevator moment effectiveness. The dotted
     line marks the power-off stall angle $\alpha_s = 14^\circ$.}
     \label{fig:riley_coeffs}
@@ -877,6 +880,42 @@ with the results below, and no quantitative comparison is attempted;
 the validation of the framework rests on Case~I, where benchmark and
 solver share the same plant.
 
+One column departs from Riley's table. His Table~III(c) lists the
+same $C_{m_o}$ at both propulsive conditions: the static pitching
+moment of his model carries no power effect. The tunnel campaign his
+tables rest on, Newsom et al.\ \cite{Newsom1982}, measured the
+complete airplane with the propeller off and at a single power
+setting, and its two moment curves differ (their Fig.~45, elevator
+neutral). Below $\alpha \approx 11^\circ$ the increment is small and
+mostly nose-up, at most $0.02$; above it the increment is nose-down
+and reaches $-0.07$ at $21^\circ$. Newsom et al.\ judged the effect
+insignificant at the tested power; scaled to the thrust coefficients
+of the recovery ($C_T = 0.42$ at full throttle and $0.85\,V_s$) it
+is not. The model adds the increment to the power-on column, scaled
+linearly in thrust coefficient:
+\begin{equation}
+    C_{m_o}\bigl|_{C_T=0.5} = C_{m_o}\bigl|_{C_T=0}
+    + \frac{0.5}{0.1375}\,\Delta C_m^{N}(\alpha),
+    \label{eq:cm_newsom}
+\end{equation}
+with $\Delta C_m^{N}$ the measured power-on minus power-off
+difference. The denominator is the tested power level on Riley's
+scale. Newsom's $C_T = 0.11$ is an \emph{effective} thrust
+coefficient, the drag difference between propeller off and propeller
+running; Riley's is the shaft thrust, of which his axial-force table
+returns $80\%$ (its two columns differ by $0.80\,C_T\cos\alpha$ at
+every $\alpha$, the factor of his Appendix~B correction), so the
+tested level is $0.11/0.80 = 0.1375$. Only the increment is taken:
+the power-off column and every other table remain Riley's. The
+linear scaling follows Riley, whose two-column tables carry every
+power effect linearly in $C_T$ and whose power-on columns are these
+same tests extrapolated to $C_T = 0.5$. It is nonetheless a
+$3.6$-fold extrapolation of one measured power level, and it
+amplifies the scatter of the measured increment by the same factor,
+visible above $25^\circ$ in Fig.~\ref{fig:riley_coeffs}(b). At
+$\alpha = 20^\circ$ the power-on moment goes from $-0.316$ to
+$-0.539$: under power the stalled aircraft pitches down harder.
+
 Each coefficient is evaluated bilinearly: a linear table lookup
 along the $\alpha$ axis at each of the two tabulated $C_T$ levels,
 blended linearly in $C_T$, with the lookup clipped to the tabulated
@@ -888,7 +927,7 @@ Riley's Appendix~B correction,
 $\Delta C_{D_T} = -0.80\,(C_T - 0.5)\cos\alpha$ for $C_T > 0.5$ and
 $-0.80\,C_T\cos\alpha$ for $C_T < 0$, identically zero inside the
 tabulated range. The lift and moment columns, by contrast, saturate
-at the $C_T = 0.5$ measurement: the slipstream augmentation beyond
+at the $C_T = 0.5$ column: the slipstream augmentation beyond
 the tabulated condition is not extrapolated, a conservative choice.
 The complete aerodynamic model is then
 \begin{align}
@@ -1018,9 +1057,10 @@ solution concept the converged policy requires and not a
 smoothing: on that surface the blend realizes the Filippov
 solution \cite{Filippov1988}.
 Evaluated greedily instead (re-deriving the $\arg\max$ at the
-continuous state, which discards the combination), the policy
-chatters between the bang-bang extremes and the pitch-rate
-overshoot costs several times the altitude.
+continuous state, which discards the combination), the same policy
+overshoots in pitch after the unstall ($\alpha$ falls to
+$7.7^\circ$ instead of $11.3^\circ$) and loses $0.4$\,m more at the
+canonical entry.
 
 Each Bellman transition integrates the dynamics
 over a control interval of $\Delta t = 0.01$\,s subdivided into ten
@@ -1047,8 +1087,8 @@ converging to it --- $\gamma$ within $0.5^\circ$ of level with
 $|\dot{\gamma}| < 0.05^\circ$/s sustained for $0.5$\,s. The second
 clause is needed because near $V_0 = V_s$ the optimum approaches level
 flight asymptotically and never crosses; genuine crossings arrive at
-$0.5$--$1.2^\circ$/s, three orders of magnitude above the tolerance,
-so the clause never fires on a crossing trajectory. Episodes are
+$0.6$--$6.5^\circ$/s, at least an order of magnitude above the
+tolerance, so the clause never fires on a crossing trajectory. Episodes are
 truncated at $15$\,s; truncated entries are marked wherever they are
 tabulated, and their altitude loss is a lower bound rather than a
 completed recovery.
@@ -1075,7 +1115,8 @@ higher, about $2^\circ$ per $10$\,deg/s, with nose-up it drops.
     \centering
     \includegraphics[width=0.74\textwidth]{img/riley_symmetric_stall_heatmaps.png}
     \caption{Exact DP heatmaps for the 4-DOF symmetric stall recovery
-    with the Riley (1985) propulsion-coupled aerodynamic model: optimal
+    with the propulsion-coupled aerodynamic model of
+    Sec.~\ref{sec:riley_aero}: optimal
     commanded elevator ($\delta_e^*$), throttle ($\delta_t^*$), and
     minimum altitude loss, over the evaluated flight envelope
     (slice $q = 0$). The altitude-loss column is the solver's own
@@ -1119,19 +1160,20 @@ reversing.
 
 Table~\ref{tab:closed_loop_alpha} quantifies
 both features on closed-loop trajectories, flown through the engine
-lag across the stalled-entry envelope, and its two rows read very
+lag across the stalled-entry envelope, and its rows read very
 differently. The commanded elevator reverses at angles of attack
-that span $15.0$--$20.6^\circ$ across the entries, with a median of
-$17.2^\circ$: \emph{when} to switch adapts to each recovery. The
-arrested descent then rides at $\alpha = 13.9^\circ$ with a spread
-of two tenths of a degree across every recovered entry:
-\emph{where} to fly the pull does not.
+that span $14.9$--$20.3^\circ$ across the entries, with a median of
+$17.5^\circ$: \emph{when} to switch adapts to each recovery. The
+arrested descent then rides at a mean $\alpha = 13.5^\circ$ and
+levels off at $13.9^\circ$, with spreads of five and three tenths of
+a degree across the recovered entries: \emph{where} to fly the pull
+does not.
 
 \input{tables/table_closed_loop_alpha}
 
 Each row has its physical explanation. In the arrest phase every
-recovered simulation seeks the same angle of attack, around
-$14^\circ$ (the arrest row of Table~\ref{tab:closed_loop_alpha}),
+recovered simulation converges to the same angle of attack,
+$14^\circ$ (the level-off row of Table~\ref{tab:closed_loop_alpha}),
 and Fig.~\ref{fig:alpha_trade} says why: it plots the marginal
 trade encoded in the tables, lift gained against drag paid per
 further degree of angle of attack, at both propulsive conditions.
@@ -1139,12 +1181,14 @@ Past ${\approx}14^\circ$ each additional degree buys less lift than
 the drag it costs, with or without power, even though the power-on
 lift keeps rising to $40^\circ$: there is a single best angle to
 fly the pull, the crossing of that trade, and every recovery
-converges to it. The flexible row is the mechanism of
-Fig.~\ref{fig:policy_q_slices} at work: each trajectory arrives at
-the reversal with its own pitch rate, and at the
-$q \approx -20$\,deg/s they typically carry, the boundary sits near
-$17^\circ$ at the shallow flight-path angles where the reversals
-occur. The maneuver is thus adaptive where the state demands it,
+converges to it. The arrest mean sits lower because the pull
+approaches that angle from below
+(Fig.~\ref{fig:4dof_trajectory_riley}c). The flexible row is the
+mechanism of Fig.~\ref{fig:policy_q_slices} at work: each
+trajectory arrives at the reversal with its own pitch rate, and at
+the $q \approx -28$\,deg/s they typically carry, the boundary sits
+near $17^\circ$ at the shallow flight-path angles where the
+reversals occur. The maneuver is thus adaptive where the state demands it,
 the timing of the reversal, and rigid where the aerodynamics does,
 the operating point of the pull; the switching criterion is in any
 case a surface in state space, not a schedule in time. Together,
@@ -1209,10 +1253,10 @@ power is applied.
     Panel~(f) separates commanded (dotted) from delivered (solid)
     power through Riley's lag, $\tau_e = 0.85$\,s; final losses in
     panel~(g). The vertical dotted line marks the DP elevator switch
-    $t^\ast = 0.27$\,s, the reference event of
+    $t^\ast = 0.26$\,s, the reference event of
     Sec.~\ref{sec:pilot_sensitivity}. Both scripted pilots are held
     to the optimum's own pull authority
-    ($\delta_e \ge -17.50^\circ$ here). The DP traces execute the
+    ($\delta_e \ge -16.86^\circ$ here). The DP traces execute the
     policy through the barycentric blend of
     Sec.~\ref{sec:4dof_solver}: the intermediate deflections of
     panels~(e)--(f) are convex combinations of the discrete
@@ -1226,13 +1270,13 @@ power is applied.
 
 The recovery unfolds in three phases. First, full nose-down
 elevator and full power at once: the angle of attack falls from
-$20^\circ$ to the stall boundary in $0.41$\,s, while the lagged
+$20^\circ$ to the stall boundary in $0.40$\,s, while the lagged
 engine needs $1.95$\,s to deliver $90\%$ of the thrust commanded at
 $t = 0$. Second, a \emph{sliding-mode} arc rides the boundary for
-the remainder of the pullout ($\bar{\alpha} = 13.3^\circ$; the
+the remainder of the pullout ($\bar{\alpha} = 13.0^\circ$; the
 arrest statistic of Table~\ref{tab:closed_loop_alpha}, averaged
-only while the climb is being established, puts the same floor at
-$13.9^\circ$). Third, the level-off. The chattering elevator of
+only while the climb is being established, gives $13.5^\circ$, and
+the arc closes at $13.9^\circ$). Third, the level-off. The chattering elevator of
 panel~(e) is the bang-bang policy meeting its own mathematics.
 The closed loop $\dot{x} = f(x, \pi(x))$ has a discontinuous
 right-hand side (the elevator maps of
@@ -1246,27 +1290,27 @@ follow any convex combination of the two fields; the sliding one
 cancels the normal component, and it is the limit of chattering at
 infinite switching frequency. Because the plant is affine in the
 elevator, combining fields equals combining actions: the
-\textit{equivalent control} \cite{Utkin1977}, $\approx -5^\circ$,
+\textit{equivalent control} \cite{Utkin1977}, $\approx -7^\circ$,
 an action outside the discrete set, and exactly what the blend of
 Sec.~\ref{sec:4dof_solver} commands near the surface, where its
 $16$ vertices mix push and pull; a mixture that pulls too hard
 raises $\alpha$, shifts the query toward push vertices, and
 corrects, so the closed loop finds the sliding weight by itself.
-Up to the one non-affine term, the quadratic drag (a $0.6\%$
+Up to the one non-affine term, the quadratic drag (a $0.4\%$
 residual, under the $\pm 0.3$\,m band), the blend realizes the
 Filippov solution rather than approximating it. Panel~(e) shows
-that solution at finite frequency, mean deflection $-6.4^\circ$
+that solution at finite frequency, mean deflection $-7.4^\circ$
 over the arc, the classical signature of a singular arc
 \cite{BrysonHo1975}; Sec.~\ref{sec:pilot_sensitivity} measures the
 equivalent control independently. Only the elevator is at stake:
-the throttle commands full power almost everywhere. The total loss is $19.8$\,m, and half of it is
+the throttle commands full power almost everywhere. The total loss is $20.5$\,m, and half of it is
 the engine's: the same policy flown on an instantaneous propeller
-loses $9.4$\,m; the optimum is simply the arm that commands power
+loses $10.1$\,m; the optimum is simply the arm that commands power
 earliest. The scripted procedures differ from the
 optimum only in the power channel of panel~(f): the
 $0.37$\,s FAA gating delay compounds
-through the dive into a $3.9$\,m gap at recovery ($-32.2$ vs.\
-$-36.1$\,m). The procedures give up $12.4$ and $16.3$\,m to the
+through the dive into a $3.9$\,m gap at recovery ($-32.6$ vs.\
+$-36.5$\,m). The procedures give up $12.2$ and $16.1$\,m to the
 optimum not through poor pitch flying, their pull rides the same
 boundary, but through later, slower power. Absolute losses
 throughout this section inherit the uncertainty of $\tau_e$,
@@ -1283,7 +1327,7 @@ The ranking of the canonical entry is the ranking of the set: the
 CAA sequence loses less altitude than the FAA sequence at
 $100.0\%$ of the sampled entries, with a median advantage of
 $4.8$\,m, shrinking to $0.2$\,m at the closest entry. Either
-procedure gives up a median $13.5$--$18.2$\,m to the exact
+procedure gives up a median $12.6$--$17.2$\,m to the exact
 optimum. The advantage
 is milder than Gratton's two thirds because the scripted FAA pilot
 restores power at the instant of unstall, the most favorable
@@ -1335,7 +1379,7 @@ general-aviation accidents.
     \includegraphics[width=0.75\textwidth]{img/fig_robustness_matrix.png}
     \caption{Excess altitude loss (m) of the \emph{nominal} policy
     flown on the perturbed aircraft, relative to the same policy on
-    the nominal aircraft ($-19.79$\,m, canonical entry). Positive
+    the nominal aircraft ($-20.48$\,m, canonical entry). Positive
     (red) = additional loss. Rows are read as the weight of the
     day, columns as its placement.}
     \label{fig:robustness_matrix}
@@ -1343,26 +1387,23 @@ general-aviation accidents.
 
 Figure~\ref{fig:robustness_matrix} reports the excess loss at the
 canonical entry. The matrix is smooth and monotone: mass dominates
-($-13.8$\,m at $-15\%$ to $-29.8$\,m at $+15\%$, nominal CG), the
-CG modulates ($+2.9$\,m at $10\%$ forward, $-3.2$\,m at $15\%$ aft:
+($-14.4$\,m at $-15\%$ to $-30.0$\,m at $+15\%$, nominal CG), the
+CG modulates ($+2.9$\,m at $10\%$ forward, $-3.3$\,m at $15\%$ aft:
 the nose-down moment fights the pull, the aft CG relieves it). The
 policy never re-stalls the aircraft: over $1638$ rollouts $\alpha$
-never exceeds its entry value by more than $0.9^\circ$, because the
+never exceeds its entry value by more than $0.8^\circ$, because the
 switching surface is set by the stall boundary of the tables and
-does not move with the trim. $1635$ of $1638$ entries recover; the
-three that do not are one corner, $+15\%$ mass with the CG at the
-aft data edge, still descending at the $15$\,s cutoff.
+does not move with the trim. All $1638$ entries recover.
 
 The aft-CG credit is not a loading recommendation. The same shift
 that relieves the pull also removes pitch stiffness once the wing
-unstalls, which is why the three failures sit at the aft data
-edge. And the matrix measures the cost of recovering, not the
+unstalls. And the matrix measures the cost of recovering, not the
 propensity to stall: an aft-loaded aircraft is less stable and
 easier to stall in the first place.
 
 Above $+10\%$ a slower failure appears: on a $120$\,s horizon the
-$+10$ and $+15\%$ rows settle into a steady powered descent
-($0.27$ and $0.67$\,m/s) and never re-cross level. The descent is
+$+10$ and $+15\%$ rows settle, after two or three phugoid swings,
+into a steady powered descent ($0.21$ and $0.66$\,m/s). The descent is
 a force balance: at the airspeed the policy holds, sustaining the
 lift that level flight demands costs more net drag than the
 embedded thrust pays, the back side of the power curve. The
@@ -1409,12 +1450,12 @@ Fig.~\ref{fig:robustness_matrix} reads in metres and
 Fig.~\ref{fig:retrain_mass} in centimetres.
 Figure~\ref{fig:retrain_mass} reports the rescaled arm against its
 floor. The raw arm degrades worst where the entry is fast and the
-aircraft heavy: up to $+14.1\%$ of the retrained loss at $+10\%$
-mass (panel~B), $+18.6\%$ at the combined case (panel~D).
+aircraft heavy: up to $+9.7\%$ of the retrained loss at $+10\%$
+mass (panel~B), $+13.1\%$ at the combined case (panel~D).
 Rescaling closes nearly all
-of it: no cell exceeds $+2.3\%$. The CG case (panel~C) needs no
+of it: no cell exceeds $+1.7\%$. The CG case (panel~C) needs no
 correction
-at all: the nominal policy flies within $0.3\%$ of its retrained
+at all: the nominal policy flies within $1.2\%$ of its retrained
 floor, though nothing in the observation carries the CG,
 consistent with the switching surface being a property of the
 aerodynamic tables rather than of the trim.
@@ -1434,7 +1475,7 @@ aerodynamic tables rather than of the trim.
 \end{figure}
 
 Two readings of the figure need stating. The panel titles fall
-with the mass, $9$ to $27$\,m in panel~A against $16$ to $39$\,m
+with the mass, $10$ to $28$\,m in panel~A against $17$ to $40$\,m
 in panel~B:
 a lighter aircraft carries less energy into the dive and its
 pullout is cheaper, so losing less at lower weight is the physics,
@@ -1444,14 +1485,14 @@ impossible: $\pi_{M_1}$'s optimality holds on the discretized
 process, while the closed-loop evaluation adds the rollout's
 integration step, the interpolated action blend, and the stopping
 rule, none of which the Bellman recursion sees. The largest
-negative cell is $-0.23$\,m, and that value bounds the evaluation
+negative cell is $-0.21$\,m, and that value bounds the evaluation
 noise of the whole figure: every excess, positive or negative,
 carries an uncertainty of that order, so a diamond within
 $\approx 0.2$\,m of zero means the two policies fly the same
 recovery, and its sign carries no information.
 
-Retraining, several GPU-hours per policy, buys $0.1$ to $0.4$\,m
-on recoveries costing $9$ to $46$\,m. The objection that a
+Retraining, several GPU-hours per policy, buys at most $0.3$\,m
+on recoveries costing $10$ to $47$\,m. The objection that a
 tabulated optimum holds only at the point it was solved for is
 answered quantitatively: the whole recoverable gap is one
 pre-flight scalar, and the remainder is centimetres.
@@ -1471,7 +1512,7 @@ perturbed. The unperturbed maneuver is the one resolved in the
 time domain in Fig.~\ref{fig:4dof_trajectory_riley}. Panel~(a)
 acts at its start, on the power commanded at entry; panels~(b)
 and~(c) act on its second half, at and after the switch marked
-there at $t^\ast = 0.27$\,s: (b) mistimes the entry into the pull,
+there at $t^\ast = 0.26$\,s: (b) mistimes the entry into the pull,
 (c) mis-flies the pull that follows.
 
 \begin{figure}[H]
@@ -1494,13 +1535,13 @@ there at $t^\ast = 0.27$\,s: (b) mistimes the entry into the pull,
 \emph{Late power}, panel~(a): the mildest error, and the most
 regular. The loss grows near linearly at $\approx 10$\,m per
 second of delay, and the rate barely depends on the entry: a
-$2$\,s delay costs $20.7$ to $21.7$\,m at all nine entries. Half a
-second on the throttle is $5.8$\,m, wherever the stall began.
+$2$\,s delay costs $20.6$ to $21.5$\,m at all nine entries. Half a
+second on the throttle is $5.7$\,m, wherever the stall began.
 
 \emph{Late pull}, panel~(b): the steepest error of the study. The
 pilot flies the push correctly but holds it $\tau_s$ beyond the
-switch at $t^\ast = 0.27$\,s. Half a second multiplies the loss by
-$1.4$; one second by $2.6$ ($-42$ to $-57$\,m across the grid).
+switch at $t^\ast = 0.26$\,s. Half a second multiplies the loss by
+$1.4$; one second by $2.5$ ($-43$ to $-57$\,m across the grid).
 The cost compounds because every instant past the switch is flown
 at full power into a steepening dive.
 
@@ -1510,14 +1551,14 @@ dares not pull harder than $\delta_e$ but keeps flying the angle
 of attack; the overdone pull (red) hauls to $\delta_e$ and freezes
 there. The fear is free: any ceiling from $-25$ to $-10^\circ$
 reproduces the optimal loss to within $0.01$\,m, because the
-sliding arc's equivalent control averages only $\approx -5^\circ$
+sliding arc's equivalent control averages only $\approx -7^\circ$
 (Sec.~\ref{sec:time_domain}) and the ceiling almost never binds.
 The frozen pull is what re-stalls: it keeps pitching the aircraft
 after the wing is flying again, crossing the boundary a second
 time at $-7.5^\circ$ and beyond, unrecoverable within the horizon
-from $-12.5^\circ$, $97.8$\,m down at full deflection. Freezing
+from $-17.5^\circ$, $81.8$\,m down at full deflection. Freezing
 \emph{too little} fails too, without re-stalling: $-2.5^\circ$
-held loses $33.3$\,m through insufficient lift. What matters is
+held loses $27.0$\,m through insufficient lift. What matters is
 not how hard the pull is, but whether it is flown on the angle of
 attack.
 
@@ -1571,9 +1612,9 @@ closest entry.
 
 The exact solution also separates what flight test cannot. The
 engine dominates: half of the optimum's own loss at the canonical
-entry is thrust commanded but not yet delivered ($19.8$\,m against
-$9.4$\,m on an instantaneous propeller), and either certified
-procedure gives up a further median $13.5$ to $18.2$\,m to the
+entry is thrust commanded but not yet delivered ($20.5$\,m against
+$10.1$\,m on an instantaneous propeller), and either certified
+procedure gives up a further median $12.6$ to $17.2$\,m to the
 optimum through later, slower power, not through pitch flying. The
 doctrine itself, CAA over FAA, is worth a median $4.8$\,m, milder
 than the two-thirds ratio of the flight-test campaign of Gratton
@@ -1585,13 +1626,13 @@ The optimum is moreover flyable, because its structure is expressible
 in the language pilots already use. The nose-down-to-pull transition
 is a state event (the crossing of the stall boundary), not an
 instant on a clock, and the pull that follows rides just below
-$\alpha_s$ on an equivalent control of only $\approx -5^\circ$: full
+$\alpha_s$ on an equivalent control of only $\approx -7^\circ$: full
 power at once, push until the wing unstalls, then pull to the edge of
 the usable lift and hold it there.
 
 The sensitivity study then relocates the operational emphasis. The
 promptness of that pull dominates everything, multiplying the loss
-by $2.6$ per held second; power
+by $2.5$ per held second; power
 timing is linear at $\approx 10$\,m per second; and the vigor of the
 pull barely matters while it is flown on the angle of attack, yet
 becomes catastrophic the moment it is not. The entire doctrinal
@@ -1606,8 +1647,8 @@ failures are informational rather than aerodynamic: completing the
 level-off requires only that the stall speed used for normalization
 reflect the weight of the day, a single pre-flight scalar. Nor is
 the optimum a point solution: re-solving the policy for the
-perturbed aircraft buys $0.1$ to $0.4$\,m on recoveries costing
-$9$ to $46$\,m; the whole recoverable gap is that same scalar.
+perturbed aircraft buys at most $0.3$\,m on recoveries costing
+$10$ to $47$\,m; the whole recoverable gap is that same scalar.
 
 These claims are deliberately scoped: one airframe, one aerodynamic
 model, and the symmetric regime in which the certified procedures
@@ -1730,8 +1771,10 @@ transcription of the seven aerodynamic coefficient tables from
 Table III of Riley \cite{Riley1985} (NASA TM-86309) used by the 4-DOF
 solver of Case II, at the two tabulated propulsive conditions
 ($C_T = 0$ power-off, $C_T = 0.5$ power-on). Elevator derivatives are
-converted from per-degree to rad$^{-1}$. These are the exact values
-embedded in the CUDA kernel.
+converted from per-degree to rad$^{-1}$. The power-on $C_{m_o}$
+column carries the correction of Eq.~\eqref{eq:cm_newsom}
+(Table~\ref{tab:riley_cm}). These are the values embedded in the
+CUDA kernel.
 
 \begin{table}[H]
 \centering
@@ -1827,7 +1870,7 @@ $40$  & $5.08$ & $5.81$ \\
 $\alpha$ (deg) & $C_{L_{\delta_e}}\ (C_T{=}0)$ & $C_{L_{\delta_e}}\ (C_T{=}0.5)$ \\
 \midrule
 $-10$ & $0.355$ & $0.796$ \\
-$-5$  & $0.361$ & $0.779$ \\
+$-5$  & $0.361$ & $0.768$ \\
 $ 0$  & $0.355$ & $0.750$ \\
 $ 5$  & $0.332$ & $0.705$ \\
 $10$  & $0.304$ & $0.624$ \\
@@ -1853,7 +1896,7 @@ $40$  & $0.212$ & $0.315$ \\
 $\alpha$ (deg) & $C_{D_o}\ (C_T{=}0)$ & $C_{D_o}\ (C_T{=}0.5)$ \\
 \midrule
 $-10$ & $ 0.0666$ & $-0.3273$ \\
-$-5$  & $ 0.0486$ & $-0.3494$ \\
+$-5$  & $ 0.0486$ & $-0.3499$ \\
 $ 0$  & $ 0.0526$ & $-0.3474$ \\
 $ 5$  & $ 0.0846$ & $-0.3139$ \\
 $10$  & $ 0.1456$ & $-0.2483$ \\
@@ -1872,26 +1915,26 @@ $40$  & $ 1.0636$ & $ 0.7572$ \\
 
 \begin{table}[H]
 \centering
-\caption{Riley Table IIIc: $C_{m_o}$ vs.\ $\alpha$ at $C_T = 0$ and $C_T = 0.5$, about the reference CG ($0.25\,\bar{c}$).}
+\caption{$C_{m_o}$ vs.\ $\alpha$, about the reference CG ($0.25\,\bar{c}$). Riley's Table IIIc lists the same column at $C_T = 0$ and $C_T = 0.5$. $\Delta C_m^{N}$: power increment digitized from Fig.~45 of Newsom et al.\ \cite{Newsom1982} at the tested level ($C_T = 0.1375$ on Riley's scale), interpolated to Riley's breakpoints. Last column: the power-on values of the model, Eq.~\eqref{eq:cm_newsom}.}
 \label{tab:riley_cm}
-\begin{tabular}{ccc}
+\begin{tabular}{cccc}
 \toprule
-$\alpha$ (deg) & $C_{m_o}\ (C_T{=}0)$ & $C_{m_o}\ (C_T{=}0.5)$ \\
+$\alpha$ (deg) & $C_{m_o}$ (Riley, both $C_T$) & $\Delta C_m^{N}$ & $C_{m_o}\ (C_T{=}0.5)$ \\
 \midrule
-$-10$ & $ 0.270$ & $ 0.270$ \\
-$-5$  & $ 0.158$ & $ 0.158$ \\
-$ 0$  & $ 0.076$ & $ 0.076$ \\
-$ 5$  & $ 0.002$ & $ 0.002$ \\
-$10$  & $-0.080$ & $-0.080$ \\
-$12$  & $-0.118$ & $-0.118$ \\
-$14$  & $-0.167$ & $-0.167$ \\
-$16$  & $-0.225$ & $-0.225$ \\
-$18$  & $-0.277$ & $-0.277$ \\
-$20$  & $-0.316$ & $-0.316$ \\
-$25$  & $-0.408$ & $-0.408$ \\
-$30$  & $-0.480$ & $-0.480$ \\
-$35$  & $-0.556$ & $-0.556$ \\
-$40$  & $-0.606$ & $-0.606$ \\
+$-10$ & $ 0.270$ & $ 0.0060$ & $ 0.2918$ \\
+$-5$  & $ 0.158$ & $ 0.0063$ & $ 0.1809$ \\
+$ 0$  & $ 0.076$ & $ 0.0067$ & $ 0.1002$ \\
+$ 5$  & $ 0.002$ & $ 0.0139$ & $ 0.0524$ \\
+$10$  & $-0.080$ & $ 0.0141$ & $-0.0286$ \\
+$12$  & $-0.118$ & $-0.0104$ & $-0.1558$ \\
+$14$  & $-0.167$ & $-0.0232$ & $-0.2512$ \\
+$16$  & $-0.225$ & $-0.0294$ & $-0.3319$ \\
+$18$  & $-0.277$ & $-0.0453$ & $-0.4418$ \\
+$20$  & $-0.316$ & $-0.0612$ & $-0.5387$ \\
+$25$  & $-0.408$ & $-0.0653$ & $-0.6455$ \\
+$30$  & $-0.480$ & $-0.0228$ & $-0.5627$ \\
+$35$  & $-0.556$ & $-0.0324$ & $-0.6738$ \\
+$40$  & $-0.606$ & $ 0.0130$ & $-0.5586$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1943,7 +1986,7 @@ $20$  & $-0.928$ & $-1.541$ \\
 $25$  & $-0.928$ & $-1.294$ \\
 $30$  & $-0.859$ & $-1.220$ \\
 $35$  & $-0.745$ & $-1.088$ \\
-$40$  & $-0.573$ & $-0.859$ \\
+$40$  & $-0.573$ & $-0.877$ \\
 \bottomrule
 \end{tabular}
 \end{table}

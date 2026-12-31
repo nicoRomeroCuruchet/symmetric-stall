@@ -1,0 +1,127 @@
+{
+ "run_config": {
+  "thrust_model": "riley",
+  "cm_model": "newsom",
+  "cg_aft_m": "0.0",
+  "cg_right_m": "0.0",
+  "cg_below_m": "0.0",
+  "engine_tau_s": "0.85",
+  "mass_factor": "1.0",
+  "elevator_tau_s": "0.0"
+ },
+ "engine_tau_s": 0.85,
+ "canonical_ic": {
+  "alpha0_deg": 20.0,
+  "v0_over_vs": 0.85
+ },
+ "rows": [
+  {
+   "elevator_tau_s": 0.0,
+   "DP": -20.480784020713706,
+   "DP_t": 6.269999999999911,
+   "DP_status": "recovered",
+   "CAA": -32.63989479170017,
+   "CAA_t": 6.729999999999901,
+   "CAA_status": "recovered",
+   "FAA": -36.54345075401571,
+   "FAA_t": 6.899999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.1,
+   "DP": -20.73122704268518,
+   "DP_t": 6.269999999999911,
+   "DP_status": "recovered",
+   "CAA": -33.36245284715804,
+   "CAA_t": 6.739999999999901,
+   "CAA_status": "recovered",
+   "FAA": -37.67885225684401,
+   "FAA_t": 6.919999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.15,
+   "DP": -21.008366906156176,
+   "DP_t": 6.259999999999911,
+   "DP_status": "recovered",
+   "CAA": -33.93027360973058,
+   "CAA_t": 6.719999999999901,
+   "CAA_status": "recovered",
+   "FAA": -38.43198825334583,
+   "FAA_t": 6.909999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.2,
+   "DP": -21.42576050664878,
+   "DP_t": 6.28999999999991,
+   "DP_status": "recovered",
+   "CAA": -34.45304916392234,
+   "CAA_t": 6.719999999999901,
+   "CAA_status": "recovered",
+   "FAA": -39.044198500279606,
+   "FAA_t": 6.909999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.3,
+   "DP": -22.7284263282648,
+   "DP_t": 6.359999999999909,
+   "DP_status": "recovered",
+   "CAA": -35.78609332917498,
+   "CAA_t": 6.729999999999901,
+   "CAA_status": "recovered",
+   "FAA": -40.63685379754098,
+   "FAA_t": 6.919999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.4,
+   "DP": -24.223838934532854,
+   "DP_t": 6.4699999999999065,
+   "DP_status": "recovered",
+   "CAA": -37.10941563563216,
+   "CAA_t": 6.729999999999901,
+   "CAA_status": "recovered",
+   "FAA": -42.23481141751195,
+   "FAA_t": 6.929999999999897,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.5,
+   "DP": -25.13538157499983,
+   "DP_t": 6.649999999999903,
+   "DP_status": "recovered",
+   "CAA": -37.99744395078906,
+   "CAA_t": 6.7799999999999,
+   "CAA_status": "recovered",
+   "FAA": -43.32470800112484,
+   "FAA_t": 6.989999999999895,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 0.75,
+   "DP": -25.808832274400775,
+   "DP_t": 6.4699999999999065,
+   "DP_status": "recovered",
+   "CAA": -38.95962112799643,
+   "CAA_t": 6.7999999999998995,
+   "CAA_status": "recovered",
+   "FAA": -44.53425827853593,
+   "FAA_t": 6.999999999999895,
+   "FAA_status": "recovered"
+  },
+  {
+   "elevator_tau_s": 1.0,
+   "DP": -25.78676743175013,
+   "DP_t": 6.459999999999907,
+   "DP_status": "recovered",
+   "CAA": -38.94652903864929,
+   "CAA_t": 6.689999999999902,
+   "CAA_status": "recovered",
+   "FAA": -44.54506653652201,
+   "FAA_t": 6.929999999999897,
+   "FAA_status": "recovered"
+  }
+ ]
+}

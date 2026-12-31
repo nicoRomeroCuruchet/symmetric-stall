@@ -1,0 +1,232 @@
+2026-12-29 17:04:24,055 INFO    model: {'thrust_model': 'riley', 'cm_model': 'newsom', 'cg_aft_m': '0.0', 'cg_right_m': '0.0', 'cg_below_m': '0.0', 'engine_tau_s': '0.85', 'mass_factor': '1.0', 'elevator_tau_s': '0.0'}
+2026-12-29 17:04:24,055 INFO    policy: /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:24,055 INFO    output: /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:04:24,055 INFO    ENGINE: Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator
+2026-12-29 17:04:24,055 INFO    === robustness — mass x CG degradation matrix of the nominal policy [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:04:24.568 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:24.638 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:24.639 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:24,639 INFO    [matrix] 182 cells x 9 ICs over 12 workers
+2026-12-29 17:04:25.592 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.633 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.657 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.669 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.693 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.694 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.702 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.761 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.762 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.766 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.772 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.772 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.790 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.791 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.801 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.810 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.816 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.817 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.830 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.844 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.853 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.862 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.864 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.912 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:25.913 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.914 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.932 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.933 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.966 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.967 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:25.972 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:25.973 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:26.013 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:26.013 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:26.032 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:26.033 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:14:44,790 INFO    m×0.850 dx-0.100: canonical -16.72 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx-0.075: canonical -16.10 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx-0.050: canonical -15.51 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx-0.025: canonical -14.94 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.000: canonical -14.38 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.025: canonical -13.83 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.050: canonical -13.31 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.075: canonical -12.81 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.100: canonical -12.33 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.125: canonical -11.88 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.150: canonical -11.46 m (recovered)
+2026-12-29 17:14:44,790 INFO    m×0.850 dx+0.175: canonical -11.10 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.850 dx+0.200: canonical -10.78 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.850 dx+0.225: canonical -10.49 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx-0.100: canonical -17.68 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx-0.075: canonical -17.04 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx-0.050: canonical -16.42 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx-0.025: canonical -15.82 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.000: canonical -15.24 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.025: canonical -14.67 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.050: canonical -14.13 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.075: canonical -13.60 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.100: canonical -13.11 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.125: canonical -12.66 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.150: canonical -12.27 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.175: canonical -11.90 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.200: canonical -11.56 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.875 dx+0.225: canonical -11.24 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx-0.100: canonical -18.70 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx-0.075: canonical -18.03 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx-0.050: canonical -17.38 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx-0.025: canonical -16.75 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.000: canonical -16.14 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.025: canonical -15.54 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.050: canonical -14.98 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.075: canonical -14.44 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.100: canonical -13.96 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.125: canonical -13.53 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.150: canonical -13.12 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.175: canonical -12.74 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.200: canonical -12.38 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.900 dx+0.225: canonical -12.05 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.925 dx-0.100: canonical -19.78 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.925 dx-0.075: canonical -19.07 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.925 dx-0.050: canonical -18.39 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.925 dx-0.025: canonical -17.73 m (recovered)
+2026-12-29 17:14:44,791 INFO    m×0.925 dx+0.000: canonical -17.09 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.025: canonical -16.48 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.050: canonical -15.91 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.075: canonical -15.38 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.100: canonical -14.90 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.125: canonical -14.45 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.150: canonical -14.03 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.175: canonical -13.63 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.200: canonical -13.26 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.925 dx+0.225: canonical -12.92 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx-0.100: canonical -20.90 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx-0.075: canonical -20.17 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx-0.050: canonical -19.46 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx-0.025: canonical -18.77 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.000: canonical -18.12 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.025: canonical -17.51 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.050: canonical -16.93 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.075: canonical -16.40 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.100: canonical -15.89 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.125: canonical -15.43 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.150: canonical -14.99 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.175: canonical -14.58 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.200: canonical -14.20 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.950 dx+0.225: canonical -13.87 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx-0.100: canonical -22.09 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx-0.075: canonical -21.33 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx-0.050: canonical -20.60 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx-0.025: canonical -19.91 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.000: canonical -19.25 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.025: canonical -18.63 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.050: canonical -18.04 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.075: canonical -17.48 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.100: canonical -16.97 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.125: canonical -16.50 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.150: canonical -16.04 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.175: canonical -15.63 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.200: canonical -15.25 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×0.975 dx+0.225: canonical -14.93 m (recovered)
+2026-12-29 17:14:44,792 INFO    m×1.000 dx-0.100: canonical -23.35 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx-0.075: canonical -22.58 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx-0.050: canonical -21.85 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx-0.025: canonical -21.15 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.000: canonical -20.48 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.025: canonical -19.84 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.050: canonical -19.23 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.075: canonical -18.67 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.100: canonical -18.15 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.125: canonical -17.65 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.150: canonical -17.19 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.175: canonical -16.78 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.200: canonical -16.41 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.000 dx+0.225: canonical -16.09 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx-0.100: canonical -24.73 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx-0.075: canonical -23.96 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx-0.050: canonical -23.21 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx-0.025: canonical -22.50 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.000: canonical -21.81 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.025: canonical -21.15 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.050: canonical -20.54 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.075: canonical -19.96 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.100: canonical -19.42 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.125: canonical -18.91 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.150: canonical -18.45 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.175: canonical -18.05 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.200: canonical -17.69 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.025 dx+0.225: canonical -17.38 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx-0.100: canonical -26.25 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx-0.075: canonical -25.45 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx-0.050: canonical -24.68 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx-0.025: canonical -23.94 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.000: canonical -23.24 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.025: canonical -22.59 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.050: canonical -21.96 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.075: canonical -21.37 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.100: canonical -20.81 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.125: canonical -20.30 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.150: canonical -19.84 m (recovered)
+2026-12-29 17:14:44,793 INFO    m×1.050 dx+0.175: canonical -19.43 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.050 dx+0.200: canonical -19.08 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.050 dx+0.225: canonical -18.81 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx-0.100: canonical -27.87 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx-0.075: canonical -27.04 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx-0.050: canonical -26.25 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx-0.025: canonical -25.49 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.000: canonical -24.78 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.025: canonical -24.11 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.050: canonical -23.48 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.075: canonical -22.87 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.100: canonical -22.30 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.125: canonical -21.79 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.150: canonical -21.34 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.175: canonical -20.94 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.200: canonical -20.61 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.075 dx+0.225: canonical -20.38 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx-0.100: canonical -29.59 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx-0.075: canonical -28.73 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx-0.050: canonical -27.91 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx-0.025: canonical -27.14 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.000: canonical -26.41 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.025: canonical -25.73 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.050: canonical -25.08 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.075: canonical -24.46 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.100: canonical -23.90 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.125: canonical -23.39 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.150: canonical -22.95 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.175: canonical -22.58 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.200: canonical -22.28 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.100 dx+0.225: canonical -22.09 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx-0.100: canonical -31.39 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx-0.075: canonical -30.52 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx-0.050: canonical -29.68 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx-0.025: canonical -28.88 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx+0.000: canonical -28.14 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx+0.025: canonical -27.46 m (recovered)
+2026-12-29 17:14:44,794 INFO    m×1.125 dx+0.050: canonical -26.79 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.075: canonical -26.17 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.100: canonical -25.60 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.125: canonical -25.10 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.150: canonical -24.67 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.175: canonical -24.33 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.200: canonical -24.09 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.125 dx+0.225: canonical -23.94 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx-0.100: canonical -33.27 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx-0.075: canonical -32.38 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx-0.050: canonical -31.53 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx-0.025: canonical -30.72 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.000: canonical -29.97 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.025: canonical -29.28 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.050: canonical -28.62 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.075: canonical -27.99 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.100: canonical -27.43 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.125: canonical -26.94 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.150: canonical -26.53 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.175: canonical -26.22 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.200: canonical -26.01 m (recovered)
+2026-12-29 17:14:44,795 INFO    m×1.150 dx+0.225: canonical -25.89 m (recovered)
+2026-12-29 17:14:44,799 INFO    [+] robustness.json written
+2026-12-29 17:14:46,393 INFO    [=] alpha at close: 13.35-14.52 deg (nominal 13.90); still-stalled threshold 15.00 -> 0 marked; 0 did not return to level
+2026-12-29 17:14:46,393 INFO    [+] fig_robustness_matrix.{png,pdf} written
+2026-12-29 17:14:46,393 INFO    [+] table_robustness_cg_gap.tex written
+2026-12-29 17:14:46,393 INFO    === robustness done

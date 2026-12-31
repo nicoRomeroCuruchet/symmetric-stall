@@ -9,6 +9,18 @@ is an effective thrust, (drag prop off - drag prop running)/(q S); Riley's is
 shaft thrust. Riley's own CD columns fall by 0.80 CT cos(alpha), so Newsom's
 0.11 is taken as 0.11/0.80 = 0.1375 on Riley's scale. That conversion is ours.
 
+It rests on two things this script checks or records:
+
+  * Riley's power-on drag column IS his power-off column minus
+    0.80 * 0.5 * cos(alpha), at every breakpoint, to the four decimals he
+    prints (check_drag_structure below). So in his model 80% of the shaft
+    thrust appears as drag reduction, which is Newsom's definition of CT.
+  * The lift data agree. Read off Newsom's Fig. 44 (flaps up), the power
+    increment in CL at alpha = 21.2, 26.3 and 31.6 deg is 0.23, 0.19 and 0.17,
+    mean 0.20. Riley's CL_o columns, which grow by 3.0 * CT * sin(alpha),
+    predict a mean of 0.18 at CT = 0.1375 and 0.15 at CT = 0.11. A consistency
+    check and no more: the two power-off lift curves differ in shape.
+
 WHAT IS NOT. Everything above CT = 0.1375 is a straight-line extrapolation, a
 factor 3.6 at CT = 0.5. It multiplies the reading error by the same factor.
 
@@ -39,8 +51,20 @@ def newsom_column(plant) -> np.ndarray:
     return plant._CM_O_TABLE + delta * (0.5 / CT_ON)
 
 
+def check_drag_structure(plant) -> float:
+    """Worst departure of Riley's power-on drag from CD_off - 0.80 CT cos(alpha)."""
+    alpha = plant._CL_O_ALPHA_RAD
+    model = plant._CD_O_TABLE - 0.80 * 0.5 * np.cos(alpha)
+    return float(np.abs(model - plant._CD_O_TABLE_CT05).max())
+
+
 def main() -> int:
     plant = SymmetricFullGrumman()
+    drag = check_drag_structure(plant)
+    print(f"Riley CD_o(0.5) = CD_o(0) - 0.80*0.5*cos(alpha): worst {drag:.1e} "
+          f"({'holds' if drag < 1e-4 else 'DOES NOT HOLD'})")
+    if drag >= 1e-4:
+        return 1
     want = newsom_column(plant)
     have = plant._CM_O_TABLE_CT05_NEWSOM
     for a, r, w, h in zip(np.rad2deg(plant._CL_O_ALPHA_RAD),

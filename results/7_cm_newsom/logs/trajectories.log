@@ -1,0 +1,47 @@
+2026-12-29 17:04:24,059 INFO    model: {'thrust_model': 'riley', 'cm_model': 'newsom', 'cg_aft_m': '0.0', 'cg_right_m': '0.0', 'cg_below_m': '0.0', 'engine_tau_s': '0.85', 'mass_factor': '1.0', 'elevator_tau_s': '0.0'}
+2026-12-29 17:04:24,059 INFO    policy: /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:04:24,059 INFO    output: /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:04:24,059 INFO    ENGINE: Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator
+2026-12-29 17:04:24,059 INFO    === maneuvers — CAA vs FAA scripted manoeuvres at the canonical IC [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:04:24.590 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:04:24.668 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:04:24.669 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:05:47,549 INFO        maneuver caa_alpha_hold: canonical -32.64 m (recovered)
+2026-12-29 17:07:25,010 INFO        maneuver faa_alpha_hold: canonical -36.54 m (recovered)
+2026-12-29 17:08:44,888 INFO        maneuver caa_full_pull: canonical -89.13 m (timeout)
+2026-12-29 17:10:21,989 INFO        maneuver faa_full_pull: canonical -92.17 m (timeout)
+2026-12-29 17:10:21,990 INFO    [ref] no mca_comparison.json; computing the DP reference
+2026-12-29 17:10:26,021 INFO        a0=  16 V0=0.80:  -27.03 m (recovered)
+2026-12-29 17:10:28,877 INFO        a0=  16 V0=0.85:  -19.14 m (recovered)
+2026-12-29 17:10:31,458 INFO        a0=  16 V0=0.90:  -11.52 m (recovered)
+2026-12-29 17:10:34,724 INFO        a0=  18 V0=0.80:  -27.65 m (recovered)
+2026-12-29 17:10:38,071 INFO        a0=  18 V0=0.85:  -19.76 m (recovered)
+2026-12-29 17:10:41,684 INFO        a0=  18 V0=0.90:  -12.10 m (recovered)
+2026-12-29 17:10:46,226 INFO        a0=  20 V0=0.80:  -28.37 m (recovered)
+2026-12-29 17:10:50,960 INFO        a0=  20 V0=0.85:  -20.48 m (recovered)
+2026-12-29 17:10:54,068 INFO        a0=  20 V0=0.90:  -12.81 m (recovered)
+2026-12-29 17:10:54,069 INFO    [+] Wrote table_maneuvers.tex and maneuvers.json to /home/nromero/Documents/research/symmetric-stall/results/7_cm_newsom
+2026-12-29 17:10:54,070 INFO    === maneuvers done
+2026-12-29 17:10:54,071 INFO    === trajectories — time-domain DP vs scripted CAA vs FAA [Riley (A4) lag, tau_e = 0.85 s | instantaneous elevator]
+2026-12-29 17:10:54.071 | INFO     | symmetric_stall.policy_iteration:load:1073 - Loading policy from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz...
+2026-12-29 17:10:54.141 | INFO     | symmetric_stall.policy_iteration:load:1093 - Policy trained with: {'cg_aft_m': '0.0', 'cg_below_m': '0.0', 'cg_right_m': '0.0', 'chattering_tolerance': 1487, 'cm_model': 'newsom', 'elevator_tau_s': '0.0', 'engine_tau_s': '0.0', 'final_residual': 0.0, 'gamma': 1.0, 'grid': 'riley', 'grid_shape': [56, 81, 80, 41], 'mass_factor': '1.0', 'n_micro': 10, 'n_policy_steps': 42, 'n_states': 14878080, 'n_states_chattering': 1262, 'theta': 5e-06, 'thrust_model': 'riley', 'use_mca_timestep': False}
+2026-12-29 17:10:54.142 | SUCCESS  | symmetric_stall.policy_iteration:load:1115 - Policy loaded successfully from /home/nromero/Documents/research/symmetric-stall/data/policies/SymmetricStall_riley_56x81x80x41_thrust-riley_cm-newsom.npz
+2026-12-29 17:10:59,000 INFO    [traj] scripted pilots' pull capped at -16.86 deg (the optimum's minimum)
+2026-12-29 17:11:08,863 INFO    [traj tau_e=0.85] DP optimum: h=-20.48 m  t=6.27 s  (recovered)
+2026-12-29 17:11:08,863 INFO    [traj tau_e=0.85] CAA ($\alpha$-hold pilot): h=-32.64 m  t=6.73 s  (recovered)
+2026-12-29 17:11:08,863 INFO    [traj tau_e=0.85] FAA ($\alpha$-hold pilot): h=-36.54 m  t=6.90 s  (recovered)
+2026-12-29 17:11:08,864 INFO    [+] fig_trajectories_procedures_tau085.{png,pdf} written
+2026-12-29 17:11:08,864 INFO    === trajectories done
+
+=== Δh (m) by IC: optimal DP vs CAA / FAA manoeuvres (α-hold pilot) ===
+IC               DP OPT      CAA      FAA  CAA/OPT  FAA/CAA
+-----------------------------------------------------------
+(  16,0.80)    -27.03   -39.25   -42.46     1.45     1.08
+(  16,0.85)    -19.14   -31.03   -33.60     1.62     1.08
+(  16,0.90)    -11.52   -22.89   -25.11     1.99     1.10
+(  18,0.80)    -27.65   -40.04   -43.98     1.45     1.10
+(  18,0.85)    -19.76   -31.72   -35.11     1.61     1.11
+(  18,0.90)    -12.10   -23.46   -26.39     1.94     1.12
+(  20,0.80)    -28.37   -40.95   -45.42     1.44     1.11
+(  20,0.85)    -20.48   -32.64   -36.54     1.59     1.12
+(  20,0.90)    -12.81   -24.34   -27.77     1.90     1.14

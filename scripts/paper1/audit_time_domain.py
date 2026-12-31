@@ -50,7 +50,8 @@ from symmetric_stall.procedures import (  # noqa: E402
 #: alpha_s and leans on it twice, so it is named once here.
 ALPHA_S_DEG = 14.0
 
-OUT = REPO / "results" / "6_riley_engine"
+#: $STALL_OUT redirects the run, so another model never overwrites this one.
+OUT = Path(os.environ.get("STALL_OUT", REPO / "results" / "6_riley_engine"))
 
 
 def summarise(res, name):
